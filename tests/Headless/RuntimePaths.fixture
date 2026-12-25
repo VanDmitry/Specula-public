@@ -1,0 +1,29 @@
+namespace Specula;
+
+// Compile only in a disposable copy. No configurable network probe.
+public static class RuntimePaths
+{
+    public static string Root => Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "State"));
+    public static string Config => Path.Combine(Root, "settings.local.json");
+    public static string Logs => Path.Combine(Root, "journal");
+    public static Settings Fixture => new() { Network = "fixture", Configuration = "synthetic", ControlIntervalSeconds = 15 };
+
+    internal static IReadOnlyList<IProbe> CreateProbes(Settings settings, bool passive, Func<Guid, IProbe>? xray,
+        string? directDenialFile = null) => CreateProbes(settings, passive);
+
+    public static IReadOnlyList<IProbe> CreateProbes(Settings settings, bool passive = false)
+    {
+        if (RuntimeState.Local.Root != Root || settings != Fixture) throw new InvalidOperationException();
+        return [new NoNetworkSample(), new UnconfiguredProbe(Channel.Internet),
+            new UnconfiguredProbe(Channel.Working), new UnconfiguredProbe(Channel.Server),
+            new UnconfiguredProbe(Channel.Awg), new UnconfiguredProbe(Channel.Xray)];
+    }
+}
+
+internal sealed class NoNetworkSample : IProbe
+{
+    public string Id => Channel.Network;
+    public Task<ProbeResult> MeasureAsync(Guid round, CancellationToken token) =>
+        Task.FromResult(new ProbeResult(ProbeState.Healthy, "synthetic_sample",
+            Metrics: new() { ["pid"] = Environment.ProcessId }, Evidence: new() { ["origin"] = "simulation" }));
+}

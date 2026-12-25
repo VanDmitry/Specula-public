@@ -1,0 +1,136 @@
+{
+  "schema": "SPECULA-Precision-P6.1-art-delta",
+  "status": "REVIEW_CANDIDATE",
+  "baseline_archive": "C3-P52-Windows-x64.zip",
+  "baseline_archive_sha256": "3ed901efb8ab8b65d6bca8f3d181b13ecc0ac1ee080cf2d9bbead5d34ce857b5",
+  "source_audit_sha256": "e9f04ba00dac59ff2c1898ea143205235c0df8879fd438f951b2c38ed7a10c89",
+  "records": [
+    {
+      "key": "brand-nameplate",
+      "file": "assets/brand-nameplate.png",
+      "origin": "brand-nameplate.png",
+      "origin_sha256": "f9fe815771cb30636e7a02fb2e0cd9df9dd60a3b2274d9381351dc3cea30ef43",
+      "sha256": "7c9c9708b957994e9b225be2f89d0a925dfd84d8938cb617f9dcbe20cd1c58cf",
+      "canvas_px": [
+        749,
+        61
+      ],
+      "mode": "RGBA",
+      "registration_xy": [
+        0,
+        0
+      ],
+      "alpha_bounds_exclusive": [
+        0,
+        2,
+        745,
+        58
+      ]
+    },
+    {
+      "key": "crt-bezel_overlay",
+      "file": "assets/crt-bezel_overlay.png",
+      "origin": "crt-bezel_overlay.png",
+      "origin_sha256": "d9fd0c468a7593e99f241e6d972a1d182880b29eb5e36fb226322d0da123569a",
+      "sha256": "16589c0f0a1b3b0065ac88a3b69a296ce93644820c303c8d96d11a24daf385e5",
+      "canvas_px": [
+        749,
+        476
+      ],
+      "mode": "RGBA",
+      "registration_xy": [
+        0,
+        0
+      ],
+      "alpha_bounds_exclusive": [
+        5,
+        0,
+        747,
+        476
+      ]
+    },
+    {
+      "key": "crt-top-reflection",
+      "file": "assets/crt-top-reflection.png",
+      "origin": "crt-bezel_overlay.png",
+      "origin_sha256": "d9fd0c468a7593e99f241e6d972a1d182880b29eb5e36fb226322d0da123569a",
+      "sha256": "f868b9199c15c950aa60c55e754813963021e260dcd0558f63d9d6aae0da3276",
+      "canvas_px": [
+        749,
+        476
+      ],
+      "mode": "RGBA",
+      "registration_xy": [
+        0,
+        0
+      ],
+      "alpha_bounds_exclusive": [
+        160,
+        29,
+        642,
+        39
+      ]
+    },
+    {
+      "key": "panel",
+      "file": "assets/panel.png",
+      "origin": "panel.png",
+      "origin_sha256": "daf8291bd729aefd8135140588080c64ab4be7b4236bb547617e43b2f2353543",
+      "sha256": "4defd5ec43e85a0fcc1adab3ad9a70ccf373871b9844229771f15b2693f04dec",
+      "canvas_px": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "registration_xy": [
+        0,
+        0
+      ],
+      "alpha_bounds_exclusive": [
+        0,
+        0,
+        512,
+        512
+      ]
+    }
+  ],
+  "crt": {
+    "nine_slice_source_insets_ltrb": [
+      68,
+      68,
+      68,
+      68
+    ],
+    "layer_order": [
+      "glass",
+      "programmatic_plot",
+      "glass-reflection",
+      "crt-top-reflection",
+      "crt-bezel_overlay"
+    ],
+    "same_mapping_for_reflection_and_bezel": true,
+    "outer_mask_only": true,
+    "window_alpha_unchanged": true
+  },
+  "panel": {
+    "tile_canvas_px": [
+      512,
+      512
+    ],
+    "baseline_tile_DIP": 256,
+    "high_frequency_gain": 0.48,
+    "gaussian_sigma_px": 1.25,
+    "boundary": "wrap"
+  },
+  "verification": {
+    "restored_core_pixels": 197,
+    "core_source_rgb_unchanged": true,
+    "core_alpha_255": true,
+    "bezel_alpha_never_increased": true,
+    "nameplate_rgb_unchanged": true,
+    "panel_luma_std_before": 20.52049887645561,
+    "panel_luma_std_after": 10.83582245777185,
+    "panel_mean_luma_before": 28.589555348205565,
+    "panel_mean_luma_after": 28.589525244903562
+  }
+}

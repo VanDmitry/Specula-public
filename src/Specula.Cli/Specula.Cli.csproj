@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <AssemblyName>Specula.Cli</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
+    <ProjectReference Include="../Specula.Core/Specula.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AwgControlPath)' != ''">
+    <None Include="$(AwgControlPath)" Link="Specula.AwgControl.exe"
+          CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+  <Target Name="VerifyAwgControl" BeforeTargets="PrepareForBuild" Condition="'$(AwgControlPath)' != ''">
+    <GetFileHash Files="$(AwgControlPath)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="AwgControlSha256" />
+    </GetFileHash>
+    <Error Condition="'$(AwgControlSha256)' != '9B8A9742DA58F7F7E1549F8CEC09F1095FAE11AFDE691039E0284994D37CFF57'"
+           Text="Проверка контрольной суммы модуля AWG не пройдена." />
+  </Target>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Specula.Core/Multinode/**/*.cs;../../src/Specula.Core/Integration/CaptureBinding.cs" />
+    <Compile Include="../../src/Specula.Core/HistoryTools.cs;../../src/Specula.Core/Research.cs;../../src/Specula.Core/Simulation.cs" />
+    <ProjectReference Include="../../src/Specula.Core/Specula.Core.csproj" />
+  </ItemGroup>
+</Project>

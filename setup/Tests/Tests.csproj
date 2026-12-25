@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>../Shell/app.manifest</ApplicationManifest>
+    <StartupObject>Harness</StartupObject>
+  </PropertyGroup>
+  <Import Project="../Release.props" />
+  <ItemGroup>
+    <Compile Include="../Shell/*.cs" Exclude="../Shell/Program.cs" />
+    <EmbeddedResource Condition="'$(InitiumArt)' != ''" Include="$(InitiumArt)\**\*.*" LogicalName="Initium.%(RecursiveDir)%(Filename)%(Extension)" />
+    <Page Include="../Shell/WindowSetup.xaml" Link="WindowSetup.xaml" />
+  </ItemGroup>
+  <Target Name="VerifyInitiumArt" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(InitiumArt)/Nameplate.png')" Text="Supply the verified InitiumArt directory." />
+  </Target>
+</Project>

@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.1.42</Version>
+    <ProductCode>{6F097030-1B65-5580-8880-7767EFF1E931}</ProductCode>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationIcon>$(InitiumArt)/SPECULA-INITIUM.ico</ApplicationIcon>
+    <BuildUtc Condition="'$(BuildUtc)'==''">$([System.DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'))</BuildUtc>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)../src/Specula.Pilot/KeyGeometry.cs" Link="KeyGeometry.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../src/Specula.Pilot/LampOptics.cs" Link="LampOptics.cs" />
+    <Page Include="$(MSBuildThisFileDirectory)../src/Specula.Pilot/InstrumentScroll.xaml" Link="InstrumentScroll.xaml" />
+    <Compile Include="$(MSBuildThisFileDirectory)../src/Specula.Pilot/Phosphor.cs" Link="Phosphor.cs" />
+    <AssemblyMetadata Include="BuiltUtc" Value="$(BuildUtc)" />
+    <AssemblyMetadata Include="Commit" Value="$(SetupRevision)" />
+  </ItemGroup>
+</Project>

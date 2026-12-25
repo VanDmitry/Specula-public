@@ -1,0 +1,76 @@
+{
+  "canvas_DIP": [
+    1680,
+    900
+  ],
+  "bodyRadius_DIP": 28,
+  "rimNineSlicePx_at2x": 72,
+  "panelNineSlicePx_at2x": 40,
+  "texturePeriod_DIP": 256,
+  "header": [
+    22,
+    18,
+    1636,
+    64
+  ],
+  "channels": [
+    22,
+    88,
+    470,
+    622
+  ],
+  "crt": [
+    502,
+    88,
+    820,
+    622
+  ],
+  "summary": [
+    1332,
+    88,
+    326,
+    622
+  ],
+  "footer": [
+    22,
+    724,
+    1636,
+    152
+  ],
+  "chartPlot_DIP": [
+    705,
+    172,
+    544,
+    253
+  ],
+  "historyTrackX_DIP": [
+    705,
+    1249
+  ],
+  "ambientLight": {
+    "body_gain": "1.34+.35*exp(-((x/W-.27)/.49)^2-((y/H-.04)/.28)^2)+.18*exp(-((y/H-.91)/.16)^2)",
+    "body_rgb_add": [
+      4,
+      3,
+      2
+    ],
+    "panel_gain": "0.83+0.15*(1-y/h)",
+    "demo_global_brightness": 0.75
+  },
+  "channelRowHeight_DIP": 100,
+  "lamp_DIP": 96,
+  "key_DIP": [
+    160,
+    67
+  ],
+  "fonts": {
+    "primary": "Segoe UI Variable / Segoe UI",
+    "preview": "Noto Sans Display",
+    "numeric": "Cascadia Mono / Consolas",
+    "channel": 18,
+    "status": 16,
+    "secondary": 14,
+    "major": 24
+  },
+  "responsive": "At <=1280 DIP right summary below CRT, then stack channels/CRT at narrow widths. Scroll vertically, wrap navigation, never shrink L6/K5 automatically; text remains real UI elements."
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Specula.Core/Specula.Core.csproj" />
+    <PackageReference Include="SkiaSharp" Version="3.119.0" />
+    <InternalsVisibleTo Include="Specula" />
+    <InternalsVisibleTo Include="Specula.Pilot.Tests" />
+  </ItemGroup>
+</Project>

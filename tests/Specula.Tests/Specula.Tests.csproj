@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Specula.Core/Specula.Core.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <Compile Include="../../src/Specula.Core/Multinode/**/*.cs;../../src/Specula.Core/Integration/CaptureBinding.cs" />
+    <Compile Include="../../src/Specula.Core/HistoryTools.cs;../../src/Specula.Core/Research.cs;../../src/Specula.Core/Simulation.cs" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

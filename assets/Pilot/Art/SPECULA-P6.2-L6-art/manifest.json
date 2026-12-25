@@ -1,0 +1,74 @@
+{
+  "revision": "P6.2-L6-art-r1",
+  "status": "ART_RESOURCE_CANDIDATE",
+  "source_sha256": "fc40e4caa7bdc07cdbb938e6ed156829bb82d465a47266b54fa33070c7dfb549",
+  "canvas": [
+    384,
+    384
+  ],
+  "target_DIP": 96,
+  "palette": {
+    "Normal": "#B4FF18",
+    "Anomaly": "#FFD13B",
+    "Failed": "#FF493D",
+    "Measuring": "#00F0FF",
+    "Recovered": "#FF40D4",
+    "NoData": "#4894FF",
+    "Stale": "#AD7BFF",
+    "Skipped": "#FF9D45",
+    "Disabled": "#68717A"
+  },
+  "levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "source_centers": [
+    130,
+    330,
+    530,
+    727,
+    925,
+    1123,
+    1320
+  ],
+  "source_y": 787,
+  "layer_encoding": "straight RGBA; base is sRGB; emission and reflection RGB are nonnegative additive sRGB code deltas, A common silhouette; do not composite A repeatedly",
+  "composition": "RGB=clamp(base.rgb + brightness*(tint(emission.rgb)+tint(reflection.rgb)),0,255); A=base.a. Normal tint identity; other colors tint=white+ (max(delta)-white)*palette_rgb/255, white=min(delta). Shadow before, spill-mask tinted and multiplied by brightness*level/6 behind body. Downsample premultiplied at target physical px.",
+  "verification": {
+    "identical_base_alpha_all_7": true,
+    "level_zero_zero_emission_reflection": true,
+    "layers": 24,
+    "runtime_windows": "not_tested"
+  },
+  "files": {
+    "layers/L6-0-base.png": "c508378a8053dcfb98c6cbcbb55379da5f64676a6f61acfc8d3d65136f45d9bf",
+    "layers/L6-0-emission.png": "2daa2fe5b38019df7a83f186d76f2b1ef243588ed6c5d6aa25af31a7c4daf177",
+    "layers/L6-0-reflection.png": "2daa2fe5b38019df7a83f186d76f2b1ef243588ed6c5d6aa25af31a7c4daf177",
+    "layers/L6-1-base.png": "61ee73f6ffc14f480d8fbcb5e7fa8346687b88b30d8b6948d141ed717fdeee62",
+    "layers/L6-1-emission.png": "798c8fddc2e25cec4dd3488a8c8d3485abdc0c0c7996694566de8c8f01ea9978",
+    "layers/L6-1-reflection.png": "be33083ddd649627a1ac6cd1452588d7592fc40482c509cc6718f1b9ed2285a7",
+    "layers/L6-2-base.png": "569fb4f933cabfbb947726c30e04db67ca50df43c0d7cd0609da186158f73373",
+    "layers/L6-2-emission.png": "ce7f79af060a2fdaffb2feabcc1a414883abf5d05e122382508862b72816addc",
+    "layers/L6-2-reflection.png": "73216ebf96e62ecdf5be794abc117cfd126c9cd5d4f0e42233732a97bdc59d99",
+    "layers/L6-3-base.png": "268a90b8479117113d9c73bfa482ba827ed765e9c0f1608cea8238f5f579f0e9",
+    "layers/L6-3-emission.png": "85379c5ba45f279a0c8a6e229da199651cbb1ecfff0171ef6d040cdb3ae9a79a",
+    "layers/L6-3-reflection.png": "9571330f8f1b38b6005316c5f23985b6d866b1ec559b261252da9114fe009f15",
+    "layers/L6-4-base.png": "4c333ef0032490b0b923164e0afee3d37cafbd09fab4b27c2feb1652bc688ddc",
+    "layers/L6-4-emission.png": "9f8c5eb00274bb4b2b9d16af0189a43ea238ff3d5ee05970b54fa909d9d26d47",
+    "layers/L6-4-reflection.png": "6b27d147be9d6f209afe6360a9763621034f70c737eb711c02838d0ed5b34569",
+    "layers/L6-5-base.png": "4abeaad2e18aa3a1f9337c9d5ebaae7875df46131f053a25b768f3d24e35360a",
+    "layers/L6-5-emission.png": "a45a739fbf1ec98bbd18ce6ee1e3b9c1a4fda7dafd6a9c9b439505a01d285817",
+    "layers/L6-5-reflection.png": "5486480a99f14d512b4b9236c0a5c2d8aaf82a6a47e7e118bc1cc1d8a8d5fca2",
+    "layers/L6-6-base.png": "0dcc28ed1f1042a40ecde204f6a56d5259a97570d86cd270288429678b8fb7a9",
+    "layers/L6-6-emission.png": "c6e74ed0ff0651b096908ac931de8b06e325d9655388c86ec5c31e1325882d05",
+    "layers/L6-6-reflection.png": "84e701fab2a44878b2bfb1bb1a019728329e26efd8a7ff893e410c1b18ba10d3",
+    "layers/housing-mask.png": "b9e2261ff27f58701acec07a7f1d576796a918e794277b486f441b819ed1d6cb",
+    "layers/shadow.png": "3faf01aaaedefa0f1086c43fc755852c4cfa5312cfc9a037337f6f995f2941c3",
+    "layers/spill-mask.png": "9ce6d9df53c09fb46746715356d000b911b32c42006885752af847061d3ad7a6"
+  }
+}

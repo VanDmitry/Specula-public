@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/Specula.Core/Specula.Core.csproj" />
+  <Project Path="src/Specula.Cli/Specula.Cli.csproj" />
+  <Project Path="src/Specula.Pilot/Specula.Pilot.csproj" />
+  <Project Path="src/Specula.Desktop/Specula.Desktop.csproj" />
+  <Project Path="tests/Specula.Tests/Specula.Tests.csproj" />
+  <Project Path="tests/Specula.Pilot.Tests/Specula.Pilot.Tests.csproj" />
+</Solution>

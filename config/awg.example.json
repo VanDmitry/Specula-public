@@ -1,0 +1,17 @@
+{
+  "protectedProfile": "C:/Specula/private/specula-peer.dpapi",
+  "distribution": "Ubuntu",
+  "awgTool": "/opt/specula/bin/awg",
+  "awgEngine": "/opt/specula/bin/amneziawg-go",
+  "peerAddress": "10.200.0.2",
+  "echoUrl": "https://control.example/echo",
+  "echoAddress": "198.51.100.26",
+  "peerGuard": {
+    "host": "203.0.113.9",
+    "user": "specula-awg",
+    "knownHosts": "C:/Specula/private/known_hosts",
+    "port": 22
+  },
+  "coreVersion": "enter-installed-version",
+  "timeoutSeconds": 28
+}

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- These sources are compiled only into the offline laboratory tests. -->
+    <Compile Remove="Research.cs;Simulation.cs;HistoryTools.cs;Multinode/**/*.cs;Integration/CaptureBinding.cs" />
+    <EmbeddedResource Include="AwgLifecycle.py" LogicalName="Specula.AwgLifecycle.py" />
+    <InternalsVisibleTo Include="Specula" />
+    <InternalsVisibleTo Include="Specula.Pilot" />
+    <InternalsVisibleTo Include="Specula.Cli" />
+    <InternalsVisibleTo Include="Specula.Physical" />
+    <InternalsVisibleTo Include="Iris.Tests" />
+    <InternalsVisibleTo Include="Specula.Receiver" />
+    <InternalsVisibleTo Include="Specula.Receiver.Tests" />
+    <InternalsVisibleTo Include="Specula.Pilot.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,42 @@
+package device
+
+import (
+	"github.com/amnezia-vpn/amneziawg-go/v3/conn"
+	"sync"
+	"testing"
+	"time"
+)
+
+// Direct invocation of the pinned timer callback on a quiescent synthetic
+// peer. The recent previous write must suppress transmission, even on a race.
+type auditBind struct {
+	conn.Bind
+	mu     sync.Mutex
+	events []byte
+}
+
+func (b *auditBind) H07Event(k byte) { b.mu.Lock(); b.events = append(b.events, k); b.mu.Unlock() }
+func TestH07TimerAndSuppression(t *testing.T) {
+	for i := 0; i <= 200; i++ {
+		bind := &auditBind{}
+		d := &Device{log: NewLogger(LogLevelSilent, "")}
+		d.net.bind = bind
+		p := &Peer{device: d}
+		p.handshake.lastSentHandshake = time.Now()
+		done := make(chan struct{})
+		if i > 0 {
+			go func() { p.timersHandshakeComplete(); close(done) }()
+		}
+		expiredRetransmitHandshake(p, RekeyTimeout)
+		if i > 0 {
+			<-done
+		}
+		var seen [8]int
+		for _, e := range bind.events {
+			seen[e]++
+		}
+		if seen[1] != 1 || seen[2] != 1 || seen[0] != 1 || seen[7] != min(i, 1) {
+			t.Fatalf("events %v", seen)
+		}
+	}
+}

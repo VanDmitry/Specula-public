@@ -1,0 +1,55 @@
+{
+  "version": "P6-Gauge-1",
+  "canvas_px": [
+    1744,
+    872
+  ],
+  "outer_alpha": "straight RGBA; alpha 0 outside rounded metal contour; interior opaque",
+  "pivot_px": [
+    872,
+    680
+  ],
+  "label": {
+    "text": "HTTPS, мс",
+    "center_px": [
+      872,
+      496
+    ],
+    "layer": "on dial, behind needle",
+    "preview_font_px": 66
+  },
+  "reference_calibration": {
+    "source": "P3.3 design-and-integration.md",
+    "min_ms": 0,
+    "max_ms": 180,
+    "min_angle_deg_from_up": -65,
+    "max_angle_deg_from_up": 65,
+    "major_ms": 30,
+    "minor_ms": 10,
+    "formula": "angle = -65 + 130 * value / max",
+    "existing_p3_3_pivot_px": [
+      516,
+      399
+    ],
+    "uniform_scale": 1.72,
+    "outer_tick_radius_px": 428.28,
+    "major_tick_inner_radius_px": 376.68,
+    "minor_tick_inner_radius_px": 404.2,
+    "number_center_radius_px": 481.59999999999997
+  },
+  "hub_cap": {
+    "file": "hub_cap.png",
+    "diameter_px": 96,
+    "center_px": [
+      872,
+      680
+    ]
+  },
+  "layer_order": [
+    "frame_blank.png",
+    "dynamic scale and label",
+    "existing calibrated moving needle",
+    "hub cap"
+  ],
+  "fit": "Uniform scale only; preserve 2:1 aspect ratio. Center in existing mounting area, do not stretch. Apply same coordinate transform to all dial elements."
+}

@@ -1,0 +1,95 @@
+{
+  "revision": "P6.2-K5-art-r1",
+  "status": "ART_RESOURCE_CANDIDATE",
+  "source_sha256": "e34d72702029a0993a45e5e838068436883b4ab630d52fdfd43fd5b7ee3bb6e5",
+  "canvas": [
+    960,
+    400
+  ],
+  "target_DIP": [
+    160,
+    67
+  ],
+  "text_bounds_normalized": [
+    0.15,
+    0.27,
+    0.7,
+    0.45
+  ],
+  "states": {
+    "rest": {
+      "color": "#3F8CFF",
+      "intensity": 0.35,
+      "offset_px": [
+        0,
+        0
+      ],
+      "focus_outline": false
+    },
+    "hover": {
+      "color": "#00DFFF",
+      "intensity": 0.65,
+      "offset_px": [
+        0,
+        0
+      ],
+      "focus_outline": false
+    },
+    "selected": {
+      "color": "#FFB52C",
+      "intensity": 1,
+      "offset_px": [
+        0,
+        0
+      ],
+      "focus_outline": false
+    },
+    "pressed": {
+      "color": "#FFB52C",
+      "intensity": 0.85,
+      "offset_px": [
+        0,
+        10
+      ],
+      "focus_outline": false
+    },
+    "focus": {
+      "color": "#00DFFF",
+      "intensity": 0.35,
+      "offset_px": [
+        0,
+        0
+      ],
+      "focus_outline": true
+    },
+    "disabled": {
+      "color": "#68717A",
+      "intensity": 0,
+      "offset_px": [
+        0,
+        0
+      ],
+      "focus_outline": false
+    },
+    "unlit": {
+      "color": "#68717A",
+      "intensity": 0,
+      "offset_px": [
+        0,
+        0
+      ],
+      "focus_outline": false
+    }
+  },
+  "layer_encoding": "straight RGBA; optical masks carry intensity in alpha; no background baked in; compose in sRGB code values as documented",
+  "files": {
+    "layers/cap-emission.png": "1fd3ea3bba3d172e00483798b0e4a0e0a2e23459d1dc3a13eef6b4808ba8c2cc",
+    "layers/cap-unlit.png": "89c0436824b726b5734625fce53c8cfb0383434ad3d86fe3ef97f3e17592b888",
+    "layers/fixed-reflection.png": "2116f7e8c42ffef7fe4bba5a25d3350b8ee653099c68e56d37d781ef04fc7978",
+    "layers/focus-mask.png": "c54ecf27de7ec6a0865095c4f1bb3ee90dcff2c9a4ec237d58d40efec363a9e4",
+    "layers/shadow.png": "57ae95aa6b7e0989bd66d57429ea7ceba0a4bcc9b5c6b9a8515f623dcd86a900",
+    "layers/spill-mask.png": "d69e640be369fe3e77fea2fde6d6ac226cacc8c6f82034d8c055e9c4581f4f66",
+    "layers/well.png": "c0c31b11ac7aa8641603be7d9fae4ba635c841aac6a406e9e6decd2a2187a16e"
+  },
+  "runtime_windows": "not_tested"
+}

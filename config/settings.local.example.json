@@ -1,0 +1,7 @@
+{
+  "network": "lab",
+  "server": "local",
+  "configuration": "synthetic",
+  "mode": "normal",
+  "controlIntervalSeconds": 180
+}

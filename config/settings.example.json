@@ -1,0 +1,33 @@
+{
+  "network": "lab-wifi",
+  "server": "lab-server",
+  "configuration": "example-lab",
+  "mode": "normal",
+  "controlIntervalSeconds": 180,
+  "freshIntervalSeconds": 300,
+  "timeoutSeconds": 40,
+  "parallelism": 3,
+  "dailyLogBytes": 5000000,
+  "archiveAfterDays": 7,
+  "retentionDays": 90,
+  "dnsName": "vpn.example",
+  "direct": {
+    "url": "https://control.example/echo",
+    "connectAddress": "198.51.100.26",
+    "expectedAddress": "192.0.2.34",
+    "interfaceIndex": 12,
+    "sourceAddress": "192.0.2.10"
+  },
+  "working": {
+    "url": "https://control.example/echo",
+    "expectedAddress": "203.0.113.8"
+  },
+  "ssh": {
+    "host": "203.0.113.9",
+    "user": "specula-read",
+    "knownHosts": "C:/Specula/private/known_hosts",
+    "port": 22,
+    "interfaceIndex": 12,
+    "sourceAddress": "192.0.2.10"
+  }
+}

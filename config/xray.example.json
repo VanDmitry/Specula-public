@@ -1,0 +1,7 @@
+{
+  "binary": "C:/Specula/private/xray.exe",
+  "protectedProfile": "C:/Specula/private/xray-profile.dpapi",
+  "echoUrl": "https://control.example/echo",
+  "coreVersion": "enter-installed-version",
+  "timeoutSeconds": 12
+}

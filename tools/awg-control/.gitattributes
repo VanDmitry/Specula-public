@@ -1,0 +1,4 @@
+# Keep build inputs byte-identical in Windows checkouts and git archive.
+*.go text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf

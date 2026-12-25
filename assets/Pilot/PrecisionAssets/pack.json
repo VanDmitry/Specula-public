@@ -1,0 +1,1945 @@
+{
+  "schema": 2,
+  "palette": {
+    "Normal": "#B4FF18",
+    "Anomaly": "#FFD13B",
+    "Failed": "#FF493D",
+    "Measuring": "#00F0FF",
+    "Recovered": "#FF40D4",
+    "NoData": "#4894FF",
+    "Stale": "#AD7BFF",
+    "Skipped": "#FF9D45",
+    "Disabled": "#68717A"
+  },
+  "pal3": {
+    "body": "#2D3033",
+    "panel": "#171D27",
+    "accentAmber": "#FFC14A",
+    "accentCobalt": "#3F8CFF",
+    "accentPink": "#FF4AAB",
+    "gold": "#D4A45E"
+  },
+  "images": {
+    "body": {
+      "file": "body.png",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "source": "approved/P3.1/02-05_Materials/02_aluminium.png",
+      "sha256": "6edac64d392de6b65a7c20746a64bc7d8fecb0c5ea91f1426e09d29f00210ebb",
+      "runtimeSha256": "6edac64d392de6b65a7c20746a64bc7d8fecb0c5ea91f1426e09d29f00210ebb"
+    },
+    "panel": {
+      "file": "panel.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source": "approved/P3.1/02-05_Materials/03_PANEL-2.png",
+      "sha256": "daf8291bd729aefd8135140588080c64ab4be7b4236bb547617e43b2f2353543",
+      "runtimeSha256": "daf8291bd729aefd8135140588080c64ab4be7b4236bb547617e43b2f2353543"
+    },
+    "glass": {
+      "file": "glass.png",
+      "canvas": [
+        1024,
+        640
+      ],
+      "bounds": [
+        0,
+        0,
+        1024,
+        640
+      ],
+      "source": "approved/P3.1/02-05_Materials/05_CRT_glass_blank.png",
+      "sha256": "d26719e9df3cf86ed5327a9a24fdf7059bdfcf9dbe14913e45accce06a05f462",
+      "runtimeSha256": "d26719e9df3cf86ed5327a9a24fdf7059bdfcf9dbe14913e45accce06a05f462"
+    },
+    "glass-reflection": {
+      "file": "glass-reflection.png",
+      "canvas": [
+        1024,
+        640
+      ],
+      "bounds": [
+        0,
+        0,
+        1024,
+        640
+      ],
+      "source": "approved/P3.1/02-05_Materials/05_CRT_reflection.png",
+      "sha256": "92a7b849b225bcdd14e5ba6a2e09bc913de82acb08ed6d4bbb8992480759137c",
+      "runtimeSha256": "92a7b849b225bcdd14e5ba6a2e09bc913de82acb08ed6d4bbb8992480759137c"
+    },
+    "lamp-shadow": {
+      "file": "lamp-shadow.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        0,
+        182,
+        384,
+        384
+      ],
+      "source": "approved/P3.1/06-09_L6/06_shadow.png",
+      "sha256": "e265db7733789553eecba37615786f4084c0b23a3bb714aa8656a1cf32cb7f3c",
+      "runtimeSha256": "d6dbd2af60d34febbd1683bab599e4987491bf2316bf3fb1f708d5edbf934d63"
+    },
+    "lamp-0-base": {
+      "file": "lamp-0-base.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        45,
+        18,
+        345,
+        331
+      ],
+      "source": "approved/P3.1/06-09_L6/00/base.png",
+      "sha256": "d58f85bf216bc354b9ab0b5aff59fdccce7b08b61cb250fb0e52569bfa4666a3",
+      "runtimeSha256": "b5dcc85e36fe02b673c1f019f7282104a59b619270485f68a6d63a40cf311f70"
+    },
+    "lamp-0-emission": {
+      "file": null,
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": null,
+      "source": "approved/P3.1/06-09_L6/00/emission.png",
+      "sha256": "0a1e79fe62a21a75da33a05268f4bc0402fd5bcaeba1ba4dc0b01030c042eace",
+      "runtimeSha256": null
+    },
+    "lamp-0-highlight": {
+      "file": null,
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": null,
+      "source": "approved/P3.1/06-09_L6/00/highlight.png",
+      "sha256": "0a1e79fe62a21a75da33a05268f4bc0402fd5bcaeba1ba4dc0b01030c042eace",
+      "runtimeSha256": null
+    },
+    "lamp-0-spill": {
+      "file": null,
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": null,
+      "source": "approved/P3.1/06-09_L6/00/spill.png",
+      "sha256": "0a1e79fe62a21a75da33a05268f4bc0402fd5bcaeba1ba4dc0b01030c042eace",
+      "runtimeSha256": null
+    },
+    "lamp-1-base": {
+      "file": "lamp-1-base.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        45,
+        18,
+        345,
+        331
+      ],
+      "source": "approved/P3.1/06-09_L6/01/base.png",
+      "sha256": "a2ada9d3ceb64ba08d3f42bb02ac381c1e1bbe3bbabac2d26ec8d64014d44162",
+      "runtimeSha256": "9d40b5887766558f100380e6a818a1674507043b76053220fdb82dedf3b165a9"
+    },
+    "lamp-1-emission": {
+      "file": "lamp-1-emission.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        82,
+        99,
+        303,
+        288
+      ],
+      "source": "approved/P3.1/06-09_L6/01/emission.png",
+      "sha256": "9b3d5492e8c3b6a5725970b7f56079c0e24f817a6d1b132fbf4a3f62558423d2",
+      "runtimeSha256": "0042c89d5f734e5b8c72275eaff08b5d1c72a2ad93159090f5104ab55ff36c8e"
+    },
+    "lamp-1-highlight": {
+      "file": "lamp-1-highlight.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        88,
+        178,
+        308,
+        301
+      ],
+      "source": "approved/P3.1/06-09_L6/01/highlight.png",
+      "sha256": "782d53b07cea3b7503f8875585e60d7d68946281f7ba11f6eaea01e61361df29",
+      "runtimeSha256": "65ee0244333f601a6f45745faa89349c893f7519c02b19b30ed88bd86b85d1e7"
+    },
+    "lamp-1-spill": {
+      "file": "lamp-1-spill.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        31,
+        280,
+        357,
+        377
+      ],
+      "source": "approved/P3.1/06-09_L6/01/spill.png",
+      "sha256": "7cfafdfe17ca5f8c6d7b802f715664eb3ac3383c9e8d23af10a625fc9037cebb",
+      "runtimeSha256": "59149b52c9cced1b6d80bfd611c167e616786ad6afd7d4cb6687b290cbbb41a6"
+    },
+    "lamp-2-base": {
+      "file": "lamp-2-base.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        45,
+        18,
+        345,
+        331
+      ],
+      "source": "approved/P3.1/06-09_L6/02/base.png",
+      "sha256": "f7f77dfdc23baf088d9baef1562511af4df62bdf49373fef375258106bdfaf1a",
+      "runtimeSha256": "5f625e5f139efd4e8188bd870e8558da5f0f1981c471ab61dbf2b7332c2b61a9"
+    },
+    "lamp-2-emission": {
+      "file": "lamp-2-emission.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        82,
+        98,
+        305,
+        290
+      ],
+      "source": "approved/P3.1/06-09_L6/02/emission.png",
+      "sha256": "39f86e00f7ee8519c9218acb69b66114283134a7301e7f56009b3a94dee348f3",
+      "runtimeSha256": "3d896087d0da8886e9d523fc5bb0c7cf34abeae5830b0471bba5902faa597f01"
+    },
+    "lamp-2-highlight": {
+      "file": "lamp-2-highlight.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        87,
+        156,
+        307,
+        301
+      ],
+      "source": "approved/P3.1/06-09_L6/02/highlight.png",
+      "sha256": "f1bcf7c3554a122e269c5193f7c699e5197cec026dd01d396837b9c3f51ce3c6",
+      "runtimeSha256": "cdfbd76b42e3caceaa82a30f7ac673afafb5d11487c4620118d6050ec0745570"
+    },
+    "lamp-2-spill": {
+      "file": "lamp-2-spill.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        23,
+        277,
+        365,
+        379
+      ],
+      "source": "approved/P3.1/06-09_L6/02/spill.png",
+      "sha256": "7f8fa3d448cddb9d9ad64fab7c89d71ac933b3d7dfd7a133a5041d31148a4bc3",
+      "runtimeSha256": "64bfff6cb2b521ffb394b4b14bbe3a4367bf53b929072f5ed74c1272f5fffa7e"
+    },
+    "lamp-3-base": {
+      "file": "lamp-3-base.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        45,
+        18,
+        345,
+        331
+      ],
+      "source": "approved/P3.1/06-09_L6/03/base.png",
+      "sha256": "c4d65b2c9677048c2d1a363d7464be29b7a89c03330723fb11a964b7bb063b56",
+      "runtimeSha256": "64f9cdc8fd96fbb76476d723ef7858e481b35b86c327189313587088eab4ec9e"
+    },
+    "lamp-3-emission": {
+      "file": "lamp-3-emission.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        82,
+        98,
+        306,
+        300
+      ],
+      "source": "approved/P3.1/06-09_L6/03/emission.png",
+      "sha256": "edb54569f01b9e74b25b74d3922ddc19078f977d602e69c5927fcddfaaa8b278",
+      "runtimeSha256": "ad2a52fa4eb0760299cc86fe3f597c0525bfd71aea8455f6100179292c42f3d6"
+    },
+    "lamp-3-highlight": {
+      "file": "lamp-3-highlight.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        87,
+        159,
+        308,
+        301
+      ],
+      "source": "approved/P3.1/06-09_L6/03/highlight.png",
+      "sha256": "978de7e62c24648923765860b4388a2cebfea07618c5b83afc94af811798bf98",
+      "runtimeSha256": "fb0856bb56ce77cd32c967167c7d3f6b8d37b9ca99a30022d176d0d4fa29a38a"
+    },
+    "lamp-3-spill": {
+      "file": "lamp-3-spill.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        17,
+        275,
+        371,
+        380
+      ],
+      "source": "approved/P3.1/06-09_L6/03/spill.png",
+      "sha256": "fff8da89af6b85c658ba054f4c469586f3090c9e8b3d8cfc3c2bc2a10e3d2749",
+      "runtimeSha256": "24b3dd7678aa601a54fa2a0dcfd271576071224134918b320ccc8bbcdefc8dfd"
+    },
+    "lamp-4-base": {
+      "file": "lamp-4-base.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        45,
+        18,
+        345,
+        331
+      ],
+      "source": "approved/P3.1/06-09_L6/04/base.png",
+      "sha256": "6ba3661af8e89e289817f181735a9c661f0b4067e64c576660e470400e71fea2",
+      "runtimeSha256": "fd5629ce069ab7d5979bcddac122bdec8b367b4399a953bdea1aae151296c5ad"
+    },
+    "lamp-4-emission": {
+      "file": "lamp-4-emission.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        82,
+        97,
+        306,
+        300
+      ],
+      "source": "approved/P3.1/06-09_L6/04/emission.png",
+      "sha256": "058a1abf6a6305bea813373b6780d8281fbf3a0c23e7af951881d90f10ed0c8a",
+      "runtimeSha256": "a55b336e89a70241ba1ee3a7ca92536cd6aca9acb29e2f111bdba73954c4db1d"
+    },
+    "lamp-4-highlight": {
+      "file": "lamp-4-highlight.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        85,
+        158,
+        308,
+        301
+      ],
+      "source": "approved/P3.1/06-09_L6/04/highlight.png",
+      "sha256": "b2ce038bf60035b50104183291a60abeeef94321421e1a778f03f591c0712afb",
+      "runtimeSha256": "60ef87bfb00fe5f4b1618d5b4bcd3d79e5dd83b7938d0a6a3a36215bf0085d67"
+    },
+    "lamp-4-spill": {
+      "file": "lamp-4-spill.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        13,
+        273,
+        375,
+        381
+      ],
+      "source": "approved/P3.1/06-09_L6/04/spill.png",
+      "sha256": "f508fef607558b73dfbd6312d9f4668942f5f05951397a1baddb74803979b446",
+      "runtimeSha256": "40fa7ccd6816e6335bd6d6f39922d803d19ceb383ed02556371b7203991b39f7"
+    },
+    "lamp-5-base": {
+      "file": "lamp-5-base.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        45,
+        18,
+        345,
+        331
+      ],
+      "source": "approved/P3.1/06-09_L6/05/base.png",
+      "sha256": "e3bbe570d194d43207e74b636af75d6e53f05630c2a8343b095480de2f1e29ac",
+      "runtimeSha256": "16d4bf31041184094d4ac31c0d89c6b63a295ec1a00574568f766775e1efc23f"
+    },
+    "lamp-5-emission": {
+      "file": "lamp-5-emission.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        82,
+        97,
+        306,
+        300
+      ],
+      "source": "approved/P3.1/06-09_L6/05/emission.png",
+      "sha256": "738a8b1809a4f5621a8e6ad31c476e399bc58bdb39a436e862b76622f68e7393",
+      "runtimeSha256": "7cc71430ad1fda0f53dcb639ac2fc183966f311dc22dc6be65e5dc2253f3a6c0"
+    },
+    "lamp-5-highlight": {
+      "file": "lamp-5-highlight.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        81,
+        148,
+        308,
+        301
+      ],
+      "source": "approved/P3.1/06-09_L6/05/highlight.png",
+      "sha256": "625a9a7424fcfc230d78de20101763c04a0454ffa2df1e4f05ff900b4152c397",
+      "runtimeSha256": "60d99149e6b3cf860b5aca5274e8b9918b33bb8daf5c7eeab15acbd039861edf"
+    },
+    "lamp-5-spill": {
+      "file": "lamp-5-spill.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        9,
+        272,
+        380,
+        381
+      ],
+      "source": "approved/P3.1/06-09_L6/05/spill.png",
+      "sha256": "e3eff920f7e85f23de6b0c192e4b3c87aac545d63f52903fe0263463c0515cc1",
+      "runtimeSha256": "c896457cad236bb7c5da6a82dc1dee88191751ccfbf328b3150a4b78aa65ff23"
+    },
+    "lamp-6-base": {
+      "file": "lamp-6-base.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        45,
+        18,
+        345,
+        331
+      ],
+      "source": "approved/P3.1/06-09_L6/06/base.png",
+      "sha256": "ea2c4993dc090a8598189ae44481d272766d6dada73c681d1396305b90fd1f05",
+      "runtimeSha256": "8a9472e184ea37a6c2abcd3fefcbe9ac7b651196295f4153599c31f17aa2f4ff"
+    },
+    "lamp-6-emission": {
+      "file": "lamp-6-emission.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        81,
+        97,
+        306,
+        301
+      ],
+      "source": "approved/P3.1/06-09_L6/06/emission.png",
+      "sha256": "a2733430a16dd442ff9147689a43f0d0367a8bd6614b7e6493f74a928323f32c",
+      "runtimeSha256": "e24bf778cafb53a7905f0ca037af952dc161228de776f6578e3d9d31f09a257e"
+    },
+    "lamp-6-highlight": {
+      "file": "lamp-6-highlight.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        84,
+        135,
+        308,
+        301
+      ],
+      "source": "approved/P3.1/06-09_L6/06/highlight.png",
+      "sha256": "dd32cb7d4bac85a65884ecedb5f633b6012b43e88faff6736098123693c07fbd",
+      "runtimeSha256": "e87a2ea0ce28b6a44104dd609fc2b55f34242fb20712d5048fa28c305bb1618b"
+    },
+    "lamp-6-spill": {
+      "file": "lamp-6-spill.png",
+      "canvas": [
+        384,
+        384
+      ],
+      "bounds": [
+        5,
+        271,
+        383,
+        381
+      ],
+      "source": "approved/P3.1/06-09_L6/06/spill.png",
+      "sha256": "8b780a799cc9591495ce0ee13b058cafb695c34befe3dc5fa33acd85ec4bf32d",
+      "runtimeSha256": "ecebe6be2c1b930ea8336914504ec0558985b57d5c96491535b70c7cc35b407f"
+    },
+    "key-shadow": {
+      "file": "key-shadow.png",
+      "canvas": [
+        960,
+        400
+      ],
+      "bounds": [
+        0,
+        0,
+        960,
+        400
+      ],
+      "source": "new/11_K5/shadow.png",
+      "sha256": "898adf33b0956785c8287e8dd3f9a3d5dada5f6d4558e8b4f5c259e0795875d7",
+      "runtimeSha256": "898adf33b0956785c8287e8dd3f9a3d5dada5f6d4558e8b4f5c259e0795875d7"
+    },
+    "key-well": {
+      "file": "key-well.png",
+      "canvas": [
+        960,
+        400
+      ],
+      "bounds": [
+        5,
+        6,
+        955,
+        392
+      ],
+      "source": "new/11_K5/well.png",
+      "sha256": "817714e3d4ec2d06b5f32382ae10a3a96be38d809bc684a053d8664d5ed0338e",
+      "runtimeSha256": "4aaa827a7ed802473ac4a5c0e2a151af3ca6a5090944d0fe33961493903b4717"
+    },
+    "key-cap_unlit": {
+      "file": "key-cap_unlit.png",
+      "canvas": [
+        960,
+        400
+      ],
+      "bounds": [
+        49,
+        37,
+        910,
+        356
+      ],
+      "source": "new/11_K5/cap_unlit.png",
+      "sha256": "1d1fee8a7d6f5ec813894770b939600b4ade2a017ec1cd495ade6477beac049c",
+      "runtimeSha256": "b21c6af57de10774a12e3a6f73bc7e9e1dbc6bfa2d8819c0964778d63276961d"
+    },
+    "key-emission": {
+      "file": "key-emission.png",
+      "canvas": [
+        960,
+        400
+      ],
+      "bounds": [
+        62,
+        55,
+        900,
+        339
+      ],
+      "source": "new/11_K5/emission.png",
+      "sha256": "49264540d7a951dc420fdcd90f8706d6773b6ab2d280f8a0ff9e8c4151006bbd",
+      "runtimeSha256": "dd9974e938610d68e3764dab15e7a911f58ac3ccd1525c54946ad0bfb45dbfd0"
+    },
+    "key-highlight": {
+      "file": "key-highlight.png",
+      "canvas": [
+        960,
+        400
+      ],
+      "bounds": [
+        70,
+        77,
+        899,
+        339
+      ],
+      "source": "new/11_K5/highlight.png",
+      "sha256": "45d52b1544a60cb04dc4a7641621ca7e6588480b2705df2adf2c90f4e373c9a0",
+      "runtimeSha256": "629daced1026c4cb3dcb4c4cb5b960f195b3302dde54f0f589daaf3636e7cbd8"
+    },
+    "key-reflection_fixed": {
+      "file": "key-reflection_fixed.png",
+      "canvas": [
+        960,
+        400
+      ],
+      "bounds": [
+        6,
+        7,
+        947,
+        390
+      ],
+      "source": "new/11_K5/reflection_fixed.png",
+      "sha256": "139d62eebd66738373a32ed03cbafe4c1fbb67c399ccc81a58620f70550095d5",
+      "runtimeSha256": "0203775e18d43c6c38c1fc4ba7cb0acef317eae87dce29bb9c3d23ef61e95050"
+    },
+    "key-reflection_cap": {
+      "file": "key-reflection_cap.png",
+      "canvas": [
+        960,
+        400
+      ],
+      "bounds": [
+        50,
+        38,
+        909,
+        356
+      ],
+      "source": "new/11_K5/reflection_cap.png",
+      "sha256": "1d2090e936b5e76aed231e9f7adb7da6cff1e1abdd5f7b99879b62b79c8f8fb2",
+      "runtimeSha256": "8153c7004000d4e3e7b7460b17943d5fdb6501b2cabaebc980668526e12289e5"
+    },
+    "switch-shadow": {
+      "file": "switch-shadow.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        36,
+        43,
+        476,
+        483
+      ],
+      "source": "approved/P3.2/12_T1/shadow.png",
+      "sha256": "19fc0d35a8d16992ed3cfba764ef80cba4a81fbf521b2957bb70c32514a45aa8",
+      "runtimeSha256": "854edf5ccc124110d4b08414be7919b801403006916f4c2e46d6d635de57d924"
+    },
+    "switch-plate": {
+      "file": "switch-plate.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        61,
+        61,
+        451,
+        451
+      ],
+      "source": "approved/P3.2/12_T1/plate.png",
+      "sha256": "e5784ff8173887434a7f94b1500f6f60263304dd6bba8da7fda23af6449fe19a",
+      "runtimeSha256": "0d11390afc7fe8f5e247a9b6ef0875e0cd023cb2f5206c9a0b202a5c5a854f6d"
+    },
+    "switch-lever_on": {
+      "file": "switch-lever_on.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        131,
+        7,
+        381,
+        373
+      ],
+      "source": "approved/P3.2/12_T1/lever_on.png",
+      "sha256": "74dae93ff3c28a36b1f3bd4a7b04974b56be4c32cb78709566454843dfbb8510",
+      "runtimeSha256": "ea4bf4afd9b4d19a75ea36239190be6a6e2c90ab13cfb58df1215255280b4588"
+    },
+    "switch-lever_off": {
+      "file": "switch-lever_off.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        131,
+        130,
+        381,
+        479
+      ],
+      "source": "approved/P3.2/12_T1/lever_off.png",
+      "sha256": "9d3adeec4dce6eb0cb141e38011d2cb30c82343b2178fddf9b75aeb8d56c2e72",
+      "runtimeSha256": "2c88cb133bf387bb9472bc2a0791fc1f922625482b9deb03e224b2404cb49d62"
+    },
+    "switch-spill": {
+      "file": "switch-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        91,
+        63,
+        419,
+        198
+      ],
+      "source": "approved/P3.2/12_T1/spill.png",
+      "sha256": "5c967c712d5d93a61218308b9d73c16c187911688aebb1404421b9b2ef1db84e",
+      "runtimeSha256": "b0f3572811f96bed8e1ef2a2bbf273650a22d04baa9c168cc5da37886f511431"
+    },
+    "switch-tip_lit_rgba": {
+      "file": "switch-tip_lit_rgba.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        213,
+        20,
+        296,
+        103
+      ],
+      "source": "approved/P3.2/12_T1/tip_lit_rgba.png",
+      "sha256": "49f31d76ac59cf251c672459ab5bb94d8ac2fd18555604cc76e00e0bb5f3361c",
+      "runtimeSha256": "1e5c764b3174be74a72314db7a914f5a5b463978118c1fdb2c5ac7bf8283b2b8"
+    },
+    "rotary-shadow": {
+      "file": "rotary-shadow.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "source": "approved/P3.2/13_Rotary/shadow.png",
+      "sha256": "6879a3390660e78fb5760f4ab1d903f342ed48deef497fe10ad3808fff04e266",
+      "runtimeSha256": "6879a3390660e78fb5760f4ab1d903f342ed48deef497fe10ad3808fff04e266"
+    },
+    "rotary-chassis_unlit": {
+      "file": "rotary-chassis_unlit.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        5,
+        5,
+        507,
+        507
+      ],
+      "source": "approved/P3.2/13_Rotary/chassis_unlit.png",
+      "sha256": "09955ef68d6d1c0c1b99cb776d60de8d6745523e73984396c17d11485353b7d0",
+      "runtimeSha256": "87a834865f01932cf8dbf305aefdcd839bd88278755089bf88c96bf64f53923f"
+    },
+    "rotary-knob_face": {
+      "file": "rotary-knob_face.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        84,
+        84,
+        428,
+        428
+      ],
+      "source": "approved/P3.2/13_Rotary/knob_face.png",
+      "sha256": "1bf74bd7d3aa6e3d4fdcc9568581b1c58593967547cdd36a52f0077d1c787b78",
+      "runtimeSha256": "9eb68bb134976aaf94343c93b6b38c2bab4a41a548950fd72be6ddce2a9dfe38"
+    },
+    "status-body": {
+      "file": "status-body.png",
+      "canvas": [
+        384,
+        116
+      ],
+      "bounds": [
+        0,
+        0,
+        384,
+        116
+      ],
+      "source": "new/10_Status/body.png",
+      "sha256": "879a86e20d3907b993df364f9eeab69249b3d175f4a307cd000e0a7ad8a56bd5",
+      "runtimeSha256": "879a86e20d3907b993df364f9eeab69249b3d175f4a307cd000e0a7ad8a56bd5"
+    },
+    "status-border_emission": {
+      "file": "status-border_emission.png",
+      "canvas": [
+        384,
+        116
+      ],
+      "bounds": [
+        0,
+        0,
+        384,
+        116
+      ],
+      "source": "new/10_Status/border_emission.png",
+      "sha256": "8c751c4f0a4ca529170eea82d36cb789ab6e1ee46b341c6ba49136474ef7e308",
+      "runtimeSha256": "8c751c4f0a4ca529170eea82d36cb789ab6e1ee46b341c6ba49136474ef7e308"
+    },
+    "gauge-frame_blank": {
+      "file": "gauge-frame_blank.png",
+      "canvas": [
+        1032,
+        588
+      ],
+      "bounds": [
+        0,
+        0,
+        1032,
+        588
+      ],
+      "source": "new/14_Gauge/frame_blank.png",
+      "sha256": "ecd82c7d3a8dad8366a35df9f3e0219c23c40c5db90d9fea4751a352231db1ca",
+      "runtimeSha256": "ecd82c7d3a8dad8366a35df9f3e0219c23c40c5db90d9fea4751a352231db1ca"
+    },
+    "gauge-hub": {
+      "file": "gauge-hub.png",
+      "canvas": [
+        1032,
+        588
+      ],
+      "bounds": [
+        430,
+        386,
+        603,
+        400
+      ],
+      "source": "new/14_Gauge/hub.png",
+      "sha256": "51d730240a0d1809e1b287965977ceacff28a02ea88a3a3737356d6f4aa6efe9",
+      "runtimeSha256": "2a360418420e54ec579f5b6e52a8f7d53ebc859cb516e68473b9873ff13c11ef"
+    },
+    "gauge-needle_neutral": {
+      "file": "gauge-needle_neutral.png",
+      "canvas": [
+        1032,
+        588
+      ],
+      "bounds": [
+        509,
+        154,
+        525,
+        400
+      ],
+      "source": "new/14_Gauge/needle_neutral.png",
+      "sha256": "5107170c3783ffb055561c5afe8ecec2917f4c206013a22fbc0c2628cb2982dc",
+      "runtimeSha256": "c6205ff5cc30a6a2ba8ac07c1485c3d6983a034494ef1029179a4e9d09596226"
+    },
+    "segment-base": {
+      "file": "segment-base.png",
+      "canvas": [
+        112,
+        56
+      ],
+      "bounds": [
+        1,
+        1,
+        111,
+        55
+      ],
+      "source": "new/15_Segment/base.png",
+      "sha256": "4acb0dd11d2476790fd1eb8025d8a6075b2b5e4840d04aa180cc31ed8fb66fde",
+      "runtimeSha256": "111196d802304b6ae171207d07f47febe004c240bbb682449bef5f9160047a98"
+    },
+    "segment-emission": {
+      "file": "segment-emission.png",
+      "canvas": [
+        112,
+        56
+      ],
+      "bounds": [
+        9,
+        9,
+        103,
+        47
+      ],
+      "source": "new/15_Segment/emission.png",
+      "sha256": "b0694d16fa5002553539d60cad7ddcaed285fc7b693d039da083b549aadca41e",
+      "runtimeSha256": "e535db9f380c2ee07c0b5f6588379dedc233cb992504f9c7acfa8ad510113133"
+    },
+    "segment-highlight": {
+      "file": "segment-highlight.png",
+      "canvas": [
+        112,
+        56
+      ],
+      "bounds": [
+        9,
+        10,
+        103,
+        20
+      ],
+      "source": "new/15_Segment/highlight.png",
+      "sha256": "8e8667045cfdb342a2a5d0ac6931ed259541a9670cc1c0dd2c348016547e60bb",
+      "runtimeSha256": "8d6c9e165d1a466eba690963dccacb0bf1c5d5f921da95b71cac992b0fb95262"
+    },
+    "segment-reflection": {
+      "file": "segment-reflection.png",
+      "canvas": [
+        112,
+        56
+      ],
+      "bounds": [
+        4,
+        4,
+        108,
+        52
+      ],
+      "source": "new/15_Segment/reflection.png",
+      "sha256": "1a88b46f16cad866d9bab6f3dccc6cc69fd631734c49dc64664de852f22b53fd",
+      "runtimeSha256": "cf26672087ec70cba0edfa4b15df4a7aeeab30f81fc0132b07d41fbbc4cc5eb8"
+    },
+    "digital-face_blank": {
+      "file": "digital-face_blank.png",
+      "canvas": [
+        600,
+        220
+      ],
+      "bounds": [
+        0,
+        0,
+        600,
+        220
+      ],
+      "source": "new/16_Digital/face_blank.png",
+      "sha256": "3469682cc3bdf4c1d73e5c67582e50d6858073a68f912ab0cbde85b5065d63c2",
+      "runtimeSha256": "3469682cc3bdf4c1d73e5c67582e50d6858073a68f912ab0cbde85b5065d63c2"
+    },
+    "crt-bezel_overlay": {
+      "file": "crt-bezel_overlay.png",
+      "canvas": [
+        749,
+        476
+      ],
+      "bounds": [
+        0,
+        0,
+        749,
+        476
+      ],
+      "source": "new/04-05_CRT/bezel_overlay.png",
+      "sha256": "d9fd0c468a7593e99f241e6d972a1d182880b29eb5e36fb226322d0da123569a",
+      "runtimeSha256": "d9fd0c468a7593e99f241e6d972a1d182880b29eb5e36fb226322d0da123569a"
+    },
+    "brand-nameplate": {
+      "file": "brand-nameplate.png",
+      "canvas": [
+        749,
+        61
+      ],
+      "bounds": [
+        0,
+        0,
+        749,
+        61
+      ],
+      "source": "new/23_Brand/nameplate.png",
+      "sha256": "f9fe815771cb30636e7a02fb2e0cd9df9dd60a3b2274d9381351dc3cea30ef43",
+      "runtimeSha256": "f9fe815771cb30636e7a02fb2e0cd9df9dd60a3b2274d9381351dc3cea30ef43"
+    },
+    "track-1-emission": {
+      "file": "track-1-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        60,
+        360,
+        116,
+        418
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_01_emission.png",
+      "sha256": "052a911d4863d94467d9dc915d75c3cfa3a5bc8f9af287ae5ceb4bfcc786488e",
+      "runtimeSha256": "a137abfb8a2d820c44c6e1136a89a5965ea8df0a250768df4ced48d81157b53b"
+    },
+    "track-1-highlight": {
+      "file": "track-1-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        62,
+        363,
+        114,
+        416
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_01_highlight.png",
+      "sha256": "5a37adb65f4b043dc439549b17c8163d15cc8df9c30d20733d93b4ba8197ffb6",
+      "runtimeSha256": "74884800ddb42e447f14ea2ac43f1e0db5d0faeee5d5fe7e13588ab21b80ad78"
+    },
+    "track-1-spill": {
+      "file": "track-1-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        54,
+        355,
+        122,
+        424
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_01_spill.png",
+      "sha256": "4c3b364916d7033ef8df6314b8362d840b51e7c2808173f05bff7090ccb721df",
+      "runtimeSha256": "1ff6361a4c6e5b2cdfb9b6afa5f7572a0a4aeffdb5223288ec5bc46da410bab0"
+    },
+    "track-2-emission": {
+      "file": "track-2-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        36,
+        318,
+        88,
+        375
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_02_emission.png",
+      "sha256": "f9f69e9359ab19087316693cd2e019e4601176f982560cae4869e9be0b20901f",
+      "runtimeSha256": "4e441eec738868e634d269576af37a2efda678695fbb06598a1348c3c886df89"
+    },
+    "track-2-highlight": {
+      "file": "track-2-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        38,
+        321,
+        85,
+        373
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_02_highlight.png",
+      "sha256": "dc3e8aea8faa761518cbbd1c7cc9bb958bf1c56511529fd795eb701afa25b5ea",
+      "runtimeSha256": "224c59884982afb1eaab14e127e52b743e6d8f7a61eae76951f9187cb2099edc"
+    },
+    "track-2-spill": {
+      "file": "track-2-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        30,
+        312,
+        94,
+        381
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_02_spill.png",
+      "sha256": "70c0a956b5c24096a5cfe304dd9c0286b7ef59bc27c711398557665a38d2b9d5",
+      "runtimeSha256": "7593550e178d098b1ec82ce6205ce35690653e370680fe48abdfce9bee08dd77"
+    },
+    "track-3-emission": {
+      "file": "track-3-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        24,
+        273,
+        70,
+        325
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_03_emission.png",
+      "sha256": "26542839897f0fd61f39f742728a473abacbe1347cb4307c150f5204f1e12a70",
+      "runtimeSha256": "69326e087de49db8fb21e6d61605e1b95563d9ae3f086670331cd328b4c2f46a"
+    },
+    "track-3-highlight": {
+      "file": "track-3-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        26,
+        274,
+        67,
+        325
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_03_highlight.png",
+      "sha256": "a74b8726c839afa9ecf87b6822e9d2ceb331ba047c407482666573beeea3452e",
+      "runtimeSha256": "4a0a21cb2fe761295679ebb91f3cc1d7caf87d25804115b72c7f438f0f0e3158"
+    },
+    "track-3-spill": {
+      "file": "track-3-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        17,
+        266,
+        76,
+        332
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_03_spill.png",
+      "sha256": "c6ed410908af8fabecd854b0cf2b95d95feea4c8e98e4344ad915747d4eea09a",
+      "runtimeSha256": "b67fd7660c38578b6b82d62b21a5dc577f530c60d028eeb390a4fa6d626bb060"
+    },
+    "track-4-emission": {
+      "file": "track-4-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        23,
+        222,
+        63,
+        272
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_04_emission.png",
+      "sha256": "9ccbc0ac6027a201fea426c7bbf859f298a4fe6dd9f8db417e1f6d194899c96e",
+      "runtimeSha256": "2fb86d5142e6cb924df7c59738ad9963cfa7c67da4963b7aff156533a65672ba"
+    },
+    "track-4-highlight": {
+      "file": "track-4-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        25,
+        222,
+        60,
+        271
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_04_highlight.png",
+      "sha256": "c284c129e9481a11cbcd43266e2291e83fc2df9fccf2aafdb2c33635fcb59a57",
+      "runtimeSha256": "832658b5f3ba0d27a8f2e4938b6ee37117cd3f7e9d140246862334824dfa88ec"
+    },
+    "track-4-spill": {
+      "file": "track-4-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        15,
+        215,
+        70,
+        280
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_04_spill.png",
+      "sha256": "a390e5753a6fe974f9d9552331c67228430ecb0b2c7a4fdbf69f8175fa5601db",
+      "runtimeSha256": "10e756d1dc8acb42582f6d8addeb65758e5d5d131f0b062a75db786836023d7c"
+    },
+    "track-5-emission": {
+      "file": "track-5-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        27,
+        170,
+        74,
+        224
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_05_emission.png",
+      "sha256": "755979cc4ff90034d1b4345a87c65b54f81cd18f33a467e7d750c78e73a471ad",
+      "runtimeSha256": "6f85cf699df35308ad8e1ed170e493dd98bceae726efef782afd2bbd40977089"
+    },
+    "track-5-highlight": {
+      "file": "track-5-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        29,
+        170,
+        72,
+        222
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_05_highlight.png",
+      "sha256": "f7da0c09f8fb34b89e81a970a1a6df14b09d279ed60f82120fc7545d3c68a171",
+      "runtimeSha256": "138793d28235a7ef0dcb70d4e3ce4b413283838f56a4c3a077806bf77bbf7e45"
+    },
+    "track-5-spill": {
+      "file": "track-5-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        20,
+        164,
+        81,
+        231
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_05_spill.png",
+      "sha256": "4d10647d48c3cd2e1d95d72bf197f8ec2fde718d43c6f41df045242cef0802ac",
+      "runtimeSha256": "c874d266e35a253ee939b301d0324bd6493a09b23682882024378bf74adb3676"
+    },
+    "track-6-emission": {
+      "file": "track-6-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        43,
+        122,
+        96,
+        179
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_06_emission.png",
+      "sha256": "89d2459c8bc3781e8fcae013791ab425c4ed770ec822f4a92082181f5396c262",
+      "runtimeSha256": "2f46d9e0158fb15ca8a4aec6efae606142755507dae4c9e0562348d491a94c86"
+    },
+    "track-6-highlight": {
+      "file": "track-6-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        45,
+        123,
+        94,
+        177
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_06_highlight.png",
+      "sha256": "3bb4db77edddd40b54109df07386573e548742d2b0ff120a42461b0452904e2d",
+      "runtimeSha256": "ffb1ebcd149d3aaf58068b03a990fb21ddd18020ee21e9fdc9aac30b5c3fbb2a"
+    },
+    "track-6-spill": {
+      "file": "track-6-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        37,
+        116,
+        102,
+        185
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_06_spill.png",
+      "sha256": "357f5cbcc9fdc975c28097d0f6381d615e2199ad56a5fd6efdd958d91cba8c8a",
+      "runtimeSha256": "af4223b53d30d780b4bad7285a95f4aa6330028c968b6da2c31a62cd055e853e"
+    },
+    "track-7-emission": {
+      "file": "track-7-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        70,
+        83,
+        127,
+        139
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_07_emission.png",
+      "sha256": "513fd8e5342bad932380649f3c2f07a0d0bc17d8d3d7d6548771158407b1cd25",
+      "runtimeSha256": "40b42909442bb140bf97392eeb03eda3a72827205cd6962b5eef9cd51c3c6d08"
+    },
+    "track-7-highlight": {
+      "file": "track-7-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        72,
+        83,
+        125,
+        137
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_07_highlight.png",
+      "sha256": "8f084c0237cf05eaf6ba6122fbff322326e75767572445d5ddc13d6008db0ee1",
+      "runtimeSha256": "2c16430ab0f48844dfbe377e900b245064bfe9cf98d9d08c39570b78994d122f"
+    },
+    "track-7-spill": {
+      "file": "track-7-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        65,
+        76,
+        133,
+        145
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_07_spill.png",
+      "sha256": "2e20482f659ba16e7b2e159ab85a6c942512c3bc239b6ca3ebdaa1992f32b950",
+      "runtimeSha256": "2e2ee3ffb84af50ed739cd7e27b716b49839b31742bc5d9c2173804c72f5b03b"
+    },
+    "track-8-emission": {
+      "file": "track-8-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        108,
+        51,
+        165,
+        106
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_08_emission.png",
+      "sha256": "312791f12b0a08a3008850f4ac732c8bccc006a5dc2d051882fc211616a7e820",
+      "runtimeSha256": "c91568578841b65f95e2a4bca0d1a31f060e543e5b69336e9b73f5e2ece11a2f"
+    },
+    "track-8-highlight": {
+      "file": "track-8-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        109,
+        52,
+        163,
+        103
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_08_highlight.png",
+      "sha256": "0821675d371ac06d9e63671b3fdbe446b16bc174086051731d389151f43fe6ab",
+      "runtimeSha256": "1a073b12ae027069f0bd091087de7616f275706d52407aa4ae4a9306f35e6ab5"
+    },
+    "track-8-spill": {
+      "file": "track-8-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        102,
+        45,
+        171,
+        111
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_08_spill.png",
+      "sha256": "de276f81d7e1a77da4c19eb2cb8c7f2c5e58327683c8041926b6a47d6f95a827",
+      "runtimeSha256": "c21df37c15a30756aa307c740fc4d2f9812e3271342fac7e27f3fe640f4237e2"
+    },
+    "track-9-emission": {
+      "file": "track-9-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        153,
+        31,
+        209,
+        81
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_09_emission.png",
+      "sha256": "134f9e8453661cd53d7a9cc45fe51726ee6da5d7b9105ed252af5c6434f4675d",
+      "runtimeSha256": "af24255bc6dfb82190f974ecfdec2b27aabc7ffaf8cd231cb118ee24722c88d5"
+    },
+    "track-9-highlight": {
+      "file": "track-9-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        154,
+        33,
+        206,
+        78
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_09_highlight.png",
+      "sha256": "4b1ddcfdf71e84a203b46e9b22ce7c49fd2abf6f0358cd3b6723e033a1a3acf1",
+      "runtimeSha256": "d884ebfff6cef76815d6050546bfd934871e4c264ebf4ed68294ca8cd44bf8da"
+    },
+    "track-9-spill": {
+      "file": "track-9-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        147,
+        24,
+        215,
+        87
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_09_spill.png",
+      "sha256": "71a80a127593402c7ad270546eb829ebde07d15ecb8f44cc1c598b608c4552d5",
+      "runtimeSha256": "49797bbc3c27a3a1b0284eab3688431e5b10dbdf23e8fe56b262dd14e4752bd5"
+    },
+    "track-10-emission": {
+      "file": "track-10-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        204,
+        23,
+        255,
+        65
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_10_emission.png",
+      "sha256": "b101c90c835b0ebf7b1d17a5ed4e6708b806114123169bb3dde46811aefda77f",
+      "runtimeSha256": "509c0f2fce6ff59db1f7c88d64c49cf89691f4215325606c392f34f357edf52b"
+    },
+    "track-10-highlight": {
+      "file": "track-10-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        206,
+        25,
+        255,
+        63
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_10_highlight.png",
+      "sha256": "e345e7770df7237a8132f10710ccd0207aa891bc04881176897072d7cdba8d81",
+      "runtimeSha256": "e31f18b72f7096ca60a887fc706573c928e5125a6009aa34f6feae19ea83b461"
+    },
+    "track-10-spill": {
+      "file": "track-10-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        198,
+        16,
+        263,
+        72
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_10_spill.png",
+      "sha256": "03a39ca174df659b102b7b88e3580d08da63a4cb12f32148d7fc3b693b5cd535",
+      "runtimeSha256": "1418376a43e69c4e8b9b138e6c790edf9fe3c167e363b252afe60af49f1196e4"
+    },
+    "track-11-emission": {
+      "file": "track-11-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        257,
+        23,
+        308,
+        65
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_11_emission.png",
+      "sha256": "63c255d091ec104e4b38464025ce0ac4891b79591890b5c691c2b171c8fce6b7",
+      "runtimeSha256": "aa2ec19ebc46cc53875b98f9538dba08ae1aa2b21fbf5a47f2886f80a1fb89ec"
+    },
+    "track-11-highlight": {
+      "file": "track-11-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        259,
+        25,
+        308,
+        63
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_11_highlight.png",
+      "sha256": "c1bd4bc688a8eb35d64181eecd96b472ac83a33e6f15867ce03ee8101d98d711",
+      "runtimeSha256": "7812f8fcc43cccc5fb4a523b093ebe6ab4dcf81b09395ec3c24b87952049162d"
+    },
+    "track-11-spill": {
+      "file": "track-11-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        250,
+        16,
+        315,
+        72
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_11_spill.png",
+      "sha256": "90348bf247bceed3d64381073a0b5c713cac6d557a8d0b69da3ce051567230fe",
+      "runtimeSha256": "f8cbb132a792624f77e54910e9ff297c180d455cc988922e9f1f7cab773de452"
+    },
+    "track-12-emission": {
+      "file": "track-12-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        303,
+        31,
+        359,
+        81
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_12_emission.png",
+      "sha256": "747546f8ea7ca5f5b8bc54018e7c16a6e29125fadc4a4e39dd35181b542014b8",
+      "runtimeSha256": "5611b538b929f0b94ef25d95edc50cc9cbcdcc696ae07772bb15ab9c0c6b6f91"
+    },
+    "track-12-highlight": {
+      "file": "track-12-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        306,
+        33,
+        358,
+        78
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_12_highlight.png",
+      "sha256": "eea9cf7b8586fde29ebf349007c917557fb8389ed533336fc35a52bef38894bc",
+      "runtimeSha256": "502ed1c41fe2ca925870b29f9d82da2e2e0a62f6c2857c56344cbba571400ec7"
+    },
+    "track-12-spill": {
+      "file": "track-12-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        297,
+        24,
+        365,
+        87
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_12_spill.png",
+      "sha256": "a53026c168939323f4f977e725edbacd24c620add7c12a02297ddb0f17b52ff4",
+      "runtimeSha256": "6ea0b449971c9474fc338c9e78f7ceee0a7e31d4b36f7b0d74ee5a4f3ee7c330"
+    },
+    "track-13-emission": {
+      "file": "track-13-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        347,
+        51,
+        405,
+        106
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_13_emission.png",
+      "sha256": "d7fdab7f01a17e32a8090b979647c7cbec9b1347d68333e0d13db80586575e32",
+      "runtimeSha256": "57ede4bb144987a5c156b30a24efad71b2fbcd045b6c86a2ef6e3e395e95ab1d"
+    },
+    "track-13-highlight": {
+      "file": "track-13-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        349,
+        52,
+        403,
+        103
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_13_highlight.png",
+      "sha256": "13600eb8edddcc2488bb868d45194a997959879e0523bcc96229e51ff5c2cc3e",
+      "runtimeSha256": "1f2f4c4c4ba3d2524076cf0864d417d03373e060174b15b0a603055bb3d66351"
+    },
+    "track-13-spill": {
+      "file": "track-13-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        341,
+        45,
+        410,
+        111
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_13_spill.png",
+      "sha256": "3e8da04712fec81e6cf533d798c71962f486a5a979496f8191930ffa6f6d284d",
+      "runtimeSha256": "30b5f0c5a53b80ed00a808b3e1134e7bfc8b9250ee4926268e9266d78445ffb4"
+    },
+    "track-14-emission": {
+      "file": "track-14-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        385,
+        83,
+        442,
+        139
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_14_emission.png",
+      "sha256": "54e568aaf65761b0a737dea7a3c35c2659fff14d0386cd74cadc48b60948c759",
+      "runtimeSha256": "a253f087901f1d000c187171a3ecb391b5f748f91f8257b66d1648db0650f67e"
+    },
+    "track-14-highlight": {
+      "file": "track-14-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        388,
+        84,
+        440,
+        137
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_14_highlight.png",
+      "sha256": "fe25f34ff95490e81091225c0a257cede0698371f0b759fed70ac7d8c2e78904",
+      "runtimeSha256": "cef2eac66e3e169f4f5e7df8a5983cb8ce5c312b0e5b685d17f2fa87b1e4b62d"
+    },
+    "track-14-spill": {
+      "file": "track-14-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        380,
+        76,
+        448,
+        145
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_14_spill.png",
+      "sha256": "909bf10b2ce9b16c9d077f2e060ba634a5adb1296efcbae1cba45e2a252aba8b",
+      "runtimeSha256": "23968b937f0f7cbae39d604c7973554791e0868190d9edb6131f5191f61b9e08"
+    },
+    "track-15-emission": {
+      "file": "track-15-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        416,
+        122,
+        470,
+        179
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_15_emission.png",
+      "sha256": "f36edc4217be2a997f4ca6f106fd721818e5612c4693d4566e32585f3a2420be",
+      "runtimeSha256": "134a58c43bda42b31fe067eca0382cf0311a0475cf2f94d7e0ea8bba6b37b9b2"
+    },
+    "track-15-highlight": {
+      "file": "track-15-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        418,
+        123,
+        468,
+        177
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_15_highlight.png",
+      "sha256": "753aeda64bf4e75b3d5260ca51c1c9a9c5a2ba4a918f4e7d6204608834986810",
+      "runtimeSha256": "17d4320a07c9cf49f4ea214d30e23ae9d6344c81d6f60fc59f60f508b6268737"
+    },
+    "track-15-spill": {
+      "file": "track-15-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        410,
+        116,
+        476,
+        185
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_15_spill.png",
+      "sha256": "ba0a16b6af2d160c968c1dbb616ef659a3b042756d14b556dbbaa67d0d2d088f",
+      "runtimeSha256": "aec6fd3914aa76912363f167db87ca8673c305bb2ba6560fcde210bf8d68ede7"
+    },
+    "track-16-emission": {
+      "file": "track-16-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        438,
+        170,
+        485,
+        224
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_16_emission.png",
+      "sha256": "bbc440bdf5fb052e86b9844fc6813014510707d92f470f2ec0ef4b2e3f9224dc",
+      "runtimeSha256": "64491a4a304e8fde3a22bad063b13ced538e5abf69fbdff0fefef0429c8b801a"
+    },
+    "track-16-highlight": {
+      "file": "track-16-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        440,
+        170,
+        483,
+        222
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_16_highlight.png",
+      "sha256": "185930b901000862ab53402b6a704d52e0e6ceb81b1b2d38b5cf5bef985d7b39",
+      "runtimeSha256": "f10f81ab99b3c80c83008648b1b732242a7be535862c7ea03895a942ac153f30"
+    },
+    "track-16-spill": {
+      "file": "track-16-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        432,
+        164,
+        492,
+        231
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_16_spill.png",
+      "sha256": "bf47f919ead4fae816ca0fce1c4b9ed61ad2643fae879a90c1dcaa462bcd3c1a",
+      "runtimeSha256": "7bfee5c23fcc84a26e51c7dbd1e1881759dee4eee8f3b16787c2d9280eb06d72"
+    },
+    "track-17-emission": {
+      "file": "track-17-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        449,
+        222,
+        489,
+        272
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_17_emission.png",
+      "sha256": "f6d5b076d13abb3bb9e2657babcc0e44a02764ccf3f03bc4a3c62d964979b605",
+      "runtimeSha256": "b73d6e7e609ef416fdc1b00f9451c6dee69713f9f90630e99b08f6d508bd293e"
+    },
+    "track-17-highlight": {
+      "file": "track-17-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        452,
+        222,
+        487,
+        272
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_17_highlight.png",
+      "sha256": "7aa716687612afb4377442f61a2b6a28b4363d7a631b8b65d8740b918165f3ad",
+      "runtimeSha256": "1fb370de593454c10f0257d2c3ccca28546452190a64ba43eb99adbc1fd1b728"
+    },
+    "track-17-spill": {
+      "file": "track-17-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        442,
+        215,
+        497,
+        280
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_17_spill.png",
+      "sha256": "3a11f49d9fd0dd47c86739f5465d3d8e0b114f7824fa7cc7c04fa0826e9bc495",
+      "runtimeSha256": "cfeeb313b2c7da9e1785f8d81b7a9db3c0f6ac56339c77cf551453effc5d960e"
+    },
+    "track-18-emission": {
+      "file": "track-18-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        443,
+        273,
+        488,
+        325
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_18_emission.png",
+      "sha256": "90627fd122a58cadbc3320454b386419f62897f844d5832326a1285762fc7410",
+      "runtimeSha256": "27e629f0e1f917c6a62cc203f09b2618ff78fa9560670e2c24ca68fc2b840b57"
+    },
+    "track-18-highlight": {
+      "file": "track-18-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        445,
+        274,
+        486,
+        325
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_18_highlight.png",
+      "sha256": "0fe27afb88ec0a1580ec7febbfa95b59117e7007ebb9951c5052832cd06ae4fa",
+      "runtimeSha256": "9b8d8ade7b58f133c0da3d076376feddc48c4c78378fd473448ba72e7adae7bf"
+    },
+    "track-18-spill": {
+      "file": "track-18-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        437,
+        266,
+        495,
+        332
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_18_spill.png",
+      "sha256": "d8fe425bd35df6742a4ed4c6d6c9b57d0fa18059b7f89aa5d478410328966a5d",
+      "runtimeSha256": "8aaf28cd8b53e6b8684a7bd8ab19fd8f6b1e2d258ede78359d576280be0ea618"
+    },
+    "track-19-emission": {
+      "file": "track-19-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        424,
+        318,
+        476,
+        375
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_19_emission.png",
+      "sha256": "36bafe5bbcd1e0fbdd5a7366c50c6f0bb0887d72c2b603b712585efefa02fc28",
+      "runtimeSha256": "5f375e19bb503fc33687b27f1cc2b00ac03b960a3bf2e289f2431722e0ee5cbe"
+    },
+    "track-19-highlight": {
+      "file": "track-19-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        427,
+        321,
+        474,
+        374
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_19_highlight.png",
+      "sha256": "1860e1e54794e18201d7a8ee45e2e1af3910124c42f896fc7238595a2db797e5",
+      "runtimeSha256": "89b456fcd48f911db0fec9f8d4aae8e58d1d255857b96846cd2f57e17eed297f"
+    },
+    "track-19-spill": {
+      "file": "track-19-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        419,
+        312,
+        482,
+        381
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_19_spill.png",
+      "sha256": "ba3b9c8ded649918bcc3e103c391ad46f3ad5fc5bbeec7afc91fd9b373a0e5ff",
+      "runtimeSha256": "b7dc53c6cb278fbfd88bcc657137479a534c9ee72a450e95b3eef8ee1634da75"
+    },
+    "track-20-emission": {
+      "file": "track-20-emission.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        396,
+        360,
+        453,
+        418
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_20_emission.png",
+      "sha256": "823b5f75d47509d4ec7f451a1343e35bd27ea5682bd6605e81d3383d035cd1f6",
+      "runtimeSha256": "a7fe9f0db95e210911363e6451616972687fb27bd370dcca7faded80ff9281e7"
+    },
+    "track-20-highlight": {
+      "file": "track-20-highlight.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        399,
+        363,
+        451,
+        416
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_20_highlight.png",
+      "sha256": "b59ad103258bf38ab2ac7b767fe3a21913dd92baf2d9792ba07c9a6661d8bdfe",
+      "runtimeSha256": "64842e3220964fb95662646daf47b2fc78eb83d6778b3ade9f20a0bbd2652c42"
+    },
+    "track-20-spill": {
+      "file": "track-20-spill.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "bounds": [
+        391,
+        355,
+        458,
+        424
+      ],
+      "source": "approved/P3.2/13_Rotary/segment_20_spill.png",
+      "sha256": "c08a6c3f7f014768c48e15d4ce5b6c81b5a38fcfb555d8faeb68cd7c871a1959",
+      "runtimeSha256": "9bd01b411906eda4973c80b65c0924c9d3d4864b97bba1045549d20c890250c9"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DefineConstants Condition="'$(PilotRuntime)' == 'true'">$(DefineConstants);PILOT_RUNTIME</DefineConstants>
+    <ApplicationIcon>Iris/iris-running.ico</ApplicationIcon>
+    <PilotBuiltUtc Condition="'$(PilotBuiltUtc)'==''">$([System.DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'))</PilotBuiltUtc>
+    <AssemblyName>Specula</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="PilotBuiltUtc" Value="$(PilotBuiltUtc)" />
+    <Compile Include="../../setup/Shell/MetalStamp.cs" Link="MetalStamp.cs" />
+    <InternalsVisibleTo Include="Specula.Pilot.Tests" />
+    <EmbeddedResource Include="Iris/*.ico" LogicalName="Specula.Iris.%(Filename)%(Extension)" />
+    <ProjectReference Include="../Specula.Core/Specula.Core.csproj" />
+    <ProjectReference Include="../Specula.Pilot/Specula.Pilot.csproj" />
+  </ItemGroup>
+</Project>

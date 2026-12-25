@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../ReceiverRollback/LegacyReceiverTests.cs" Condition="'$(SpeculaLegacyLab)' == 'true'" />
+    <Compile Include="../../src/Specula.Cli/AwgSession.cs" Link="AwgSession.cs" />
+    <Compile Include="../../src/Specula.Cli/XraySession.cs" Link="XraySession.cs" />
+    <Compile Include="../../src/Specula.Cli/PhysicalPermit.cs" Link="PhysicalPermit.cs" />
+    <Compile Include="../../src/Specula.Cli/EchoCredential.cs" Link="EchoCredential.cs" />
+    <Compile Include="../../src/Specula.Cli/PhysicalProbe.cs" Link="PhysicalProbe.cs" />
+    <Compile Include="../../src/Specula.Cli/RestrictedMetrics.cs" Link="RestrictedMetrics.cs" />
+    <Compile Include="../../src/Specula.Cli/LocalActivation.cs" Link="LocalActivation.cs" />
+    <Compile Include="../../src/Specula.Cli/LocalRecovery.cs" Link="LocalRecovery.cs" />
+    <Compile Include="../../src/Specula.Cli/ProfileVault.cs" Link="ProfileVault.cs" />
+    <PackageReference Include="SSH.NET" Version="2026.0.1" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
+    <ProjectReference Include="../../receiver/Specula.Receiver/Specula.Receiver.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <Using Include="Xunit" />
+    <Compile Include="../../src/Specula.Pilot/DiagnosticText.cs" Link="Precision/DiagnosticText.cs" />
+    <Compile Include="../../src/Specula.Pilot/Telemetry.cs" Link="Precision/Telemetry.cs" />
+  </ItemGroup>
+</Project>

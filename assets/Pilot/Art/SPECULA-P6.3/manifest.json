@@ -1,0 +1,24 @@
+{
+  "revision": "P6.3-r1",
+  "status": "ART_REVIEW_CANDIDATE",
+  "baseline_archive": {
+    "name": "C3-P52-Windows-x64.zip",
+    "sha256": "3ed901efb8ab8b65d6bca8f3d181b13ecc0ac1ee080cf2d9bbead5d34ce857b5"
+  },
+  "previous_art_archives": {
+    "SPECULA-P6.1-art.zip": "4d4b48f9139f62cc49ffd851cd1c886ff628968852e6e6d18957337b667a9b2d",
+    "SPECULA-P6.2-L6-art.zip": "654c9fd0466cf561cd557400d1e3723789ab9f7d571276f40579b24515ebbac5",
+    "SPECULA-P6.2-K5-art.zip": "71b95e6c0b51937394970fd0a4fc6ca0866b19624f31c90c6cf28ddde10b1136"
+  },
+  "files": {
+    "README.md": "c12529c0c17350c2e025b547b828861bf2fc35f1cebe8ec39ed3c52ec32aeead",
+    "assets/body-A1-tile-2x.png": "7ed1af4eade83d24fa400f334d49874a6f86d10e447cfc159fb6e221b0fe434c",
+    "assets/body-rim-2x.png": "3220ea899e0b8fe61ecd26ac330485e6538e1677e69e4d6fea5258157a4f61ae",
+    "assets/panel-rim-2x.png": "6732a4cbb4f21d8c45f627838d8a420d84df686a62522b3aaaa5fcfbc92b5d0a",
+    "layout.json": "79ee3567bb978f1a6f7120ba0bde2f2819282e6dd45d4d16781837b3bf42c019",
+    "review/P6.3-overview-1x.png": "38a19cde42f103bee38bfafc2bab4381a89c8613934c051d75aa9508deb7dacc",
+    "review/P6.3-overview-2x.png": "2cb3cb73702a0c79690b2ecd3f3f8c9b0442a45f6f017576d7ffb5df0ed3ee04",
+    "tools/compose.py": "1e13fdaf8ba9f8a8e53b832b16a27639df4f3f2210c4ea8351b34bb85d6d7941"
+  },
+  "windows_runtime_tested": false
+}
