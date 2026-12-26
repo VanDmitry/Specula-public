@@ -1,37 +1,50 @@
-# SPECULA 0.1.42 · инженерная копия
+# SPECULA · Windows network observatory
 
-SPECULA собирает локальные измерения состояния сети Windows, хранит их в журнале и отображает историю в интерфейсе Precision. В проекте есть инструменты для сравнения каналов, работы с отдельным приёмником и исследования VPN. В обычной конфигурации доступен локальный канал Windows. Сетевые проверки и передача данных требуют отдельной настройки и согласия.
+A VPN session can keep working while new connections time out. SPECULA records what each configured check saw, when it ran and which results were missing. Use the Precision desktop interface to compare events over time and decide what to investigate next. A single failure cannot identify the cause.
 
-Начните с [изолированного запуска](docs/BUILD.md#изолированный-запуск) на Windows 11 x64. В [инструкции](docs/BUILD.md) есть версии инструментов, сборка, тесты и подготовка установщика. [Сведения о зависимостях](docs/DEPENDENCIES.md) и тексты уведомлений в third-party относятся к сторонним компонентам.
+**0.1.42 is an experimental source release.** The application interface is in Russian. The guides are in English. There is no ready-made installer.
 
-## Состав
+[Try the synthetic demo](docs/en/quick-start.md) · [Browse the guides](docs/en/index.md) · [Inspect the architecture](docs/en/architecture.md) · [Contribute](CONTRIBUTING.md)
 
-- src/Specula.Core — конфигурация, журнал, управление состоянием и обмен.
-- src/Specula.Desktop и src/Specula.Pilot — интерфейс WPF, значок состояния, диаграммы и история.
-- src/Specula.Cli и src/Specula.Physical — команды управления и отдельный компонент физических проверок.
-- receiver — отдельный приёмник и средства оператора.
-- assets/Pilot и src/Specula.Desktop/Iris — 189 ресурсов для сборки и запуска интерфейса.
-- setup — описи, проверка графики и исходный код оболочки установщика.
-- tests — модульные, интеграционные и графические проверки. tools и lab содержат отдельные утилиты, прототипы и эксперименты.
+![Precision showing a synthetic working-path series in the Russian-language Windows interface](site/assets/precision-synthetic.png)
 
-## Ограничения
+*Public 0.1.42 interface with generated observations. The quick start uses a smaller Windows-only fixture.*
 
-Используйте новый профиль. Локальное состояние хранится в %LOCALAPPDATA%/Specula-Partner, программа устанавливается в %LOCALAPPDATA%/Programs/Specula-Partner. Группы обновления и имена узлов в демонстрациях условные. Реле используют резервированные домены .invalid. Для работы с собственным приёмником необходимо самостоятельно подготовить доверенные адреса, ключи и политику доступа. Не используйте рабочие данные в тестах.
+## Get the source
 
-config/settings.example.json — пример формата. Для теста используйте settings.local.example.json без сетевых целей. Примеры AWG и Xray относятся к лабораторным агентам. Рабочий режим отклоняет старые поля amneziaWg и xray. Команды установки, изменения маршрутов, управления сервером и активных измерений из tools и scripts запускайте только на специально выделенном стенде с разрешением владельца. Они не требуются для просмотра и сборки.
+Use [Release v0.1.42](https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42) for the application snapshot. These guides were added after the release. Keep them open while working with the tag.
 
-Три сценария отдельной Python-лаборатории U07 не проверены. Для них требуется отдельное окружение, как описано в инструкции сборки.
+```powershell
+git clone --branch v0.1.42 --single-branch https://github.com/VanDmitry/Specula-public.git
+Set-Location Specula-public
+./setup/Import-Resources.ps1 -DesktopOnly
+```
 
-## Разработка
+On Windows 11 x64 (build 22000+), use PowerShell 7.5+ and .NET SDK 10.0.404. Expect 189 verified resources. Follow [Build and run](docs/en/build.md) for tool downloads, ordinary builds and tests. A default desktop build opens in review mode. Collection requires a separate pilot build and consent. The [synthetic walkthrough](docs/en/quick-start.md) needs no VPN or remote target.
 
-Создайте отдельную ветку командой `git switch -c feature/описание` или fork в рамках предоставленных прав. Вносите изменения отдельными коммитами, проверяйте `git diff --cached`, запускайте тесты и прикладывайте к запросу на слияние результаты без журналов, профилей и ключей. Для графики сохраняйте связь с описями. Обновление установщика требует нового ProductCode и версии.
+## What you can investigate
 
-## Лицензия и авторские права
+- **One computer.** The local observer records Windows interface evidence. The journal and charts preserve history across rounds. HTTPS and SSH checks require authorized targets. A configured HTTPS request does not open a fresh VPN.
+- **A receiver on a LAN.** The receiver, closed-segment queue and receipts have targeted tests. [Deployment](docs/en/deployment.md) explains the missing end-to-end verification.
+- **Beyond the LAN.** Public relay origins are `.invalid` placeholders. Automatic external enrollment and updates are not supported deployment paths. Three Python U07 laboratory cases remain unchecked. See [status and limitations](docs/en/status.md).
 
-Собственный исходный код SPECULA распространяется на условиях **GNU Affero General Public License версии 3, только эта версия (AGPL-3.0-only)**. Полный текст находится в [LICENSE](LICENSE). Область действия включает собственный код приложения, приёмника, CLI, тестов, лабораторных утилит и сценариев сборки в src, receiver, tests, lab, scripts, setup и tools. Сторонние компоненты сохраняют свои условия. Их авторские уведомления и лицензии приведены в [third-party](third-party/SOURCES.md) и [перечне зависимостей](docs/DEPENDENCIES.md).
+Use a dedicated profile with no working credentials or journals. Start with `config/settings.local.example.json`. The other configuration examples are illustrative. Scripts that change routes, install services or contact targets belong in authorized labs only. Report sanitized problems through [GitHub Issues](https://github.com/VanDmitry/Specula-public/issues).
 
-При распространении сохраняйте уведомления и предоставляйте соответствующий исходный код на условиях AGPL. Если вы изменили программу и пользователи взаимодействуют с ней удалённо по сети, предоставьте им заметную возможность бесплатно получить соответствующий исходный код вашей версии по сети согласно разделу 13.
+## Find your way around
 
-В исходный комплект включены 185 ресурсов Pilot и четыре значка Iris. [Отдельные условия](ASSETS-LICENSE.md) разрешают использование, изменение, встраивание и распространение графики и определяют правила использования названия SPECULA и логотипа. [Инструкция сборки](docs/BUILD.md) описывает проверку ресурсов. Материалы Initium и готовый установщик в комплект не входят.
+| Area | Contents |
+| --- | --- |
+| `src` | Core, CLI, Desktop, Pilot and the separate Physical helper |
+| `receiver` | LAN receiver and operator tools |
+| `assets/Pilot` and `src/Specula.Desktop/Iris` | 185 Pilot resources and four embedded icons |
+| `tests`, `tools`, `lab` | Test harnesses, utilities and experiments |
+| `setup` and `scripts` | Resource checks, packaging sources and build scripts. Initium installer artwork is excluded. |
+| `site` and `docs/en` | [Static site build and preview](tools/pages/README.md) and English guides |
 
-**Copyright © 2026 Дмитрий Ванеев.** Правообладатель собственного кода SPECULA подтвердил право лицензировать все включённые вклады, включая C4. Уведомления сторонних авторов сохраняются.
+## Copyright and distribution
+
+Copyright © 2026 Dmitry Vaneev. The copyright holder confirmed authority to license all included code contributions, including C4.
+
+SPECULA's own source code, including the application, receiver, CLI, tests, research utilities, site code and build scripts, is licensed under [GNU AGPL version 3 only](LICENSE) (AGPL-3.0-only). Preserve notices and supply corresponding source when distributing covered software. Section 13 describes the source offer for users interacting remotely with a modified version over a network.
+
+[Separate terms](ASSETS-LICENSE.md) cover the name, logo, Pilot and Iris artwork, including artwork visible in the screenshots. Preserve those terms. Third-party components retain their own [licenses and notices](third-party/SOURCES.md). See the [dependency inventory](docs/DEPENDENCIES.md) and [extended build notes](docs/BUILD.md).
