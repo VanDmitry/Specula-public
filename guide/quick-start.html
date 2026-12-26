@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html" aria-current="page">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Quick start</p>
+<h1 id="try-specula-with-synthetic-data">Try SPECULA with synthetic data</h1>
+<p>This path builds a disposable Debug test stand. It uses an in-memory synthetic sample and does not configure a network target. The test driver opens two windows off-screen, checks that collection continues between them, then stops the stand. Use an isolated Windows account or VM without production profiles. The stand is for testing and must not be packaged as a release.</p>
+<h2 id="requirements">Requirements</h2>
+<p>Windows 11 x64, PowerShell 7.5 or later, .NET SDK 10.0.404, and an interactive desktop. Download the <a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">source release</a> or clone the repository. Install the SDK from <a href="https://dotnet.microsoft.com/download/dotnet/10.0">Microsoft</a> and PowerShell from its <a href="https://github.com/PowerShell/PowerShell/releases">official releases</a>. Use a fresh source tree without <code>bin</code> or <code>obj</code> folders. Extract the ZIP and open its top-level folder containing <code>Specula.slnx</code>. Alternatively, with <a href="https://git-scm.com/download/win">Git</a> installed, use a dedicated PowerShell session and run the following commands.</p>
+<pre tabindex="0"><code class="language-powershell">git clone --branch v0.1.42 --single-branch https://github.com/VanDmitry/Specula-public.git
+Set-Location Specula-public
+</code></pre>
+<p>Git checks out the tag in detached HEAD mode. That is expected. Keep this guide open, since the original tag predates the English documentation.</p>
+<h2 id="check-the-source">1. Check the source</h2>
+<p>Open PowerShell at the repository root and verify the included graphics.</p>
+<pre tabindex="0"><code class="language-powershell">dotnet --version
+./setup/Import-Resources.ps1 -DesktopOnly
+</code></pre>
+<p>The version should report 10.0.404 or a compatible patch. The resource check should report 189 verified resources. Stop if a command fails. Use the same shell for every remaining step.</p>
+<h2 id="build-the-disposable-stand-and-viewer">2. Build the disposable stand and viewer</h2>
+<p>Keep NuGet access available for the builds unless you have an offline package cache. The first two publishes use a copy of the source. The last build creates the regular viewer from the unchanged checkout.</p>
+<pre tabindex="0"><code class="language-powershell">$work = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N'))
+$stand = &quot;$work/stand&quot;
+New-Item -ItemType Directory -Path $work | Out-Null
+Copy-Item -LiteralPath ./src,./tests,./setup,./assets,./global.json,./Directory.Build.props -Destination $work -Recurse
+&amp; &quot;$work/setup/Import-Resources.ps1&quot; -DesktopOnly
+Copy-Item &quot;$work/tests/Headless/RuntimePaths.fixture&quot; &quot;$work/src/Specula.Core/Runtime/RuntimePaths.cs&quot; -Force
+dotnet publish &quot;$work/src/Specula.Cli&quot; -c Debug -r win-x64 --self-contained false -o &quot;$stand/CLI&quot;
+dotnet publish &quot;$work/tests/Specula.Pilot.Tests&quot; -c Debug -r win-x64 --self-contained false -p:PilotRuntime=true -o &quot;$stand/Desktop&quot;
+Copy-Item &quot;$work/assets/Pilot/*&quot; &quot;$stand/Desktop&quot; -Recurse
+dotnet build Specula.slnx -c Debug
+</code></pre>
+<h2 id="record-synthetic-samples">3. Record synthetic samples</h2>
+<p>Expect both publishes and the Debug build to succeed. You can now disconnect the lab from external networks. The fixture replaces network probes, and the script checks for that replacement before starting the collector.</p>
+<pre tabindex="0"><code class="language-powershell">&amp; &quot;$work/tests/Headless/Test-Headless.ps1&quot; -Stand $stand
+</code></pre>
+<p>Expect two PASS messages for continuity and explicit stop. The test writes only synthetic samples under <code>$stand/State/journal</code>. Its windows are deliberately off-screen. It stops collection in a <code>finally</code> block and checks that leases are released.</p>
+<h2 id="open-precision">4. Open Precision</h2>
+<p>Copy the graphics to the normal viewer and open the test journal. The absolute journal path is required.</p>
+<pre tabindex="0"><code class="language-powershell">$desktop = &quot;$PWD/src/Specula.Desktop/bin/Debug/net10.0-windows10.0.19041.0&quot;
+Copy-Item ./assets/Pilot/* $desktop -Recurse -Force
+$env:SPECULA_D01_HOME = &quot;$work/preview&quot;
+&amp; &quot;$desktop/Specula.exe&quot; --history-only --data &quot;$stand/State/journal&quot;
+</code></pre>
+<p>Look for the Russian-language Precision window with synthetic Windows observations. The five other channels have no configured probes. The working-path chart on the project page uses a different, richer test fixture. No network conclusion can be drawn from either display.</p>
+<h2 id="finish">5. Finish</h2>
+<p>Close the preview window. The <code>--history-only</code> flag keeps this viewer out of the tray. Exit the dedicated shell to clear <code>SPECULA_HOME</code> and <code>SPECULA_D01_HOME</code> set by the test. Remove the temporary directory only after all test processes have exited. For the normal consent-based runtime and its stopping controls, see <a href="build.html">Build and run</a>.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

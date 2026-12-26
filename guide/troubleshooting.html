@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html" aria-current="page">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Troubleshooting</p>
+<h1 id="troubleshooting">Troubleshooting</h1>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SDK not found or wrong version</td>
+<td>Run <code>dotnet --version</code> in the repository. Install SDK 10.0.404 and check <code>global.json</code>.</td>
+</tr>
+<tr>
+<td>Restore cannot find a package</td>
+<td>Check network access and package sources, then restore before isolating the lab. Keep lock files unchanged.</td>
+</tr>
+<tr>
+<td>Missing image or hash mismatch</td>
+<td>Run <code>./setup/Import-Resources.ps1 -DesktopOnly</code> in PowerShell 7.5+. Restore the complete published asset tree if it differs.</td>
+</tr>
+<tr>
+<td>Preview has no observations</td>
+<td>Confirm that <code>--data</code> points to the synthetic journal directory, not its parent. The headless test uses an in-memory fixture and initially writes its journal during the test.</td>
+</tr>
+<tr>
+<td>Window closed but collection continues</td>
+<td>Closing the window and stopping collection are separate actions. Use the tray stop-and-exit action or the matching isolated CLI <code>runtime exit</code> and wait for confirmation.</td>
+</tr>
+<tr>
+<td>Named object or TCP inspection access denied</td>
+<td>Run tests in a normal isolated Windows account with the necessary local permissions. Restricted sandboxes can deny these operations.</td>
+</tr>
+<tr>
+<td>Remote channel unavailable</td>
+<td>Verify that it is configured, consented and supported in the selected mode. Do not treat an unconfigured channel as a network failure.</td>
+</tr>
+<tr>
+<td>LAN delivery not established</td>
+<td>The repository does not yet contain a fully validated independent deployment procedure. Review <a href="deployment.html">Deployment status</a> and avoid using production endpoints as a test.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a defect report, describe the version, command, expected result and sanitized error. Never attach credentials, actual addresses, personal data or observation journals without authorization. Use <a href="https://github.com/VanDmitry/Specula-public/issues">GitHub Issues</a>.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

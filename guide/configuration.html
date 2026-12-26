@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html" aria-current="page">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Configuration</p>
+<h1 id="configuration-reference">Configuration reference</h1>
+<p>Settings are JSON and use camelCase. The default local root is <code>%LOCALAPPDATA%/Specula-Partner</code>; <code>SPECULA_D01_HOME</code> selects an explicit isolated root. The runtime reads <code>settings.local.json</code> there and keeps state and journals under the same root. Do not share real profiles, private keys, tokens or local journals.</p>
+<p>A safe no-target example is provided in <code>config/settings.local.example.json</code>.</p>
+<pre tabindex="0"><code class="language-json">{
+  &quot;network&quot;: &quot;lab&quot;,
+  &quot;server&quot;: &quot;local&quot;,
+  &quot;configuration&quot;: &quot;synthetic&quot;,
+  &quot;mode&quot;: &quot;normal&quot;,
+  &quot;controlIntervalSeconds&quot;: 180
+}
+</code></pre>
+<p>This example supplies no remote address. Missing optional fields take application defaults. It does not itself generate measurements or grant consent.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Role and constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>network</code>, <code>server</code>, <code>configuration</code></td>
+<td>Local profile labels, each 1–80 characters without control characters.</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>Normal, research or incident. DNS observation has additional normal-mode constraints.</td>
+</tr>
+<tr>
+<td><code>controlIntervalSeconds</code></td>
+<td>15–86,400. DNS observation requires at least 180 seconds.</td>
+</tr>
+<tr>
+<td><code>freshIntervalSeconds</code></td>
+<td>300–86,400.</td>
+</tr>
+<tr>
+<td><code>timeoutSeconds</code></td>
+<td>2–60, with stricter minimums for some bindings.</td>
+</tr>
+<tr>
+<td><code>parallelism</code></td>
+<td>1–5.</td>
+</tr>
+<tr>
+<td><code>dailyLogBytes</code></td>
+<td>10,000–250,000,000 bytes per segment. Several segments can be written in one day.</td>
+</tr>
+<tr>
+<td><code>archiveAfterDays</code>, <code>retentionDays</code></td>
+<td>Validated as at least one day with retention at least as long. In 0.1.42 <code>Journal.MaintainAsync</code> ignores both ages. Monitor disk usage and do not rely on automatic deletion.</td>
+</tr>
+<tr>
+<td><code>dnsName</code></td>
+<td>Optional DNS name. Enabling DNS requires a separate local decision.</td>
+</tr>
+<tr>
+<td><code>direct</code>, <code>working</code></td>
+<td>Optional HTTPS targets. HTTPS URLs cannot contain credentials, query or fragment. Physical direct probes require source address and interface.</td>
+</tr>
+<tr>
+<td><code>ssh</code></td>
+<td>Optional SSH target with trusted host keys and validated user, port and paths.</td>
+</tr>
+<tr>
+<td><code>awgBinding</code>, <code>xrayBinding</code></td>
+<td>Opaque local bindings with additional validation; they are not ready-to-use example credentials.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>config/settings.example.json</code> illustrates the shape of optional targets using documentation addresses and an example domain. It is not a working endpoint and should not be used to probe the Internet. <code>config/awg.example.json</code> and <code>config/xray.example.json</code> illustrate laboratory agents; the current local path rejects legacy <code>amneziaWg</code> and <code>xray</code> target objects. The 0.1.42 defaults are 180 seconds between control rounds, 300 seconds for fresh attempts, a 15-second timeout and parallelism of three. The segment limit defaults to 5,000,000 bytes. A mode or target change can affect what consent permits.</p>
+<h2 id="receiver-site-fields">Receiver site fields</h2>
+<p>The listener takes one absolute path to a site JSON document. The public source contains no usable trust bundle. These fields describe the <code>Site</code> record, not a complete configuration.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>root</code></td>
+<td>Existing absolute local storage directory</td>
+</tr>
+<tr>
+<td><code>accessDirectory</code></td>
+<td>Separate existing absolute local directory outside the data root</td>
+</tr>
+<tr>
+<td><code>address</code> and <code>port</code></td>
+<td>Private IPv4 listener, port 1 through 65535</td>
+</tr>
+<tr>
+<td><code>clients</code></td>
+<td>Nonempty list of allowed private IPv4 addresses</td>
+</tr>
+<tr>
+<td><code>certificateSha256</code></td>
+<td>SHA-256 fingerprint of a matching certificate in <code>CurrentUser/My</code> with a private key</td>
+</tr>
+</tbody>
+</table></div>
+<p>See the <a href="deployment.html">deployment boundary</a> before considering any laboratory setup. See <code>receiver/Specula.Receiver/Program.cs</code> for the site checks. The observer uses <code>src/Specula.Core/Settings.cs</code> and <code>Integration/LocalObservation.cs</code>. The version and scope affect consent. Change configuration only in a dedicated test profile.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

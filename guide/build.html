@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build and run · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html" aria-current="page">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Build and run</p>
+<h1 id="build-run-and-test">Build, run and test</h1>
+<p>The 0.1.42 source release targets Windows 11 x64, build 22000 or newer. Use PowerShell 7.5+, .NET SDK 10.0.404, Git for collaboration and an interactive Windows desktop. Go 1.27.5 is used for the AWG helper. No finished installer is supplied. The installer sources also need separate Initium artwork, WiX 4.0.6 and rights to that artwork.</p>
+<p>Install <a href="https://github.com/PowerShell/PowerShell/releases">PowerShell</a> and the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">x64 .NET SDK</a>. <a href="https://git-scm.com/download/win">Git</a> is optional for a source ZIP. <a href="https://go.dev/dl/">Go</a> is optional for the main solution. Use a fresh checkout for the <a href="quick-start.html">synthetic demo</a> before generating any build outputs.</p>
+<p>From the repository root in PowerShell, verify assets and restore the projects. The first restore needs access to NuGet or a populated offline feed. The resource check must report 189 verified files. Desktop embeds the four Iris icons. Copy all three Pilot directories beside the executable for manual launches.</p>
+<pre tabindex="0"><code class="language-powershell">./setup/Import-Resources.ps1 -DesktopOnly
+dotnet --version
+dotnet restore Specula.slnx --locked-mode
+dotnet restore tests/Specula.Receiver.Tests
+dotnet restore tests/Iris.Tests
+dotnet restore tools/Specula.C4
+dotnet build Specula.slnx -c Debug --no-restore -m:1 --disable-build-servers
+dotnet test tests/Specula.Tests -c Debug --no-build
+dotnet test tests/Specula.Receiver.Tests -c Debug --no-restore
+dotnet run --project tests/Iris.Tests --no-restore -- &quot;$PWD/../iris-fixture&quot;
+</code></pre>
+<p>The receiver tests use local sockets. Three optional U07 SSH scenarios were not run in the release check. They require a separate Python environment and <code>SPECULA_U07_LAB=1</code>; do not enable them on a production host. Windows named objects and local TCP inspection can be denied by restricted sandboxes.</p>
+<h2 id="preview-and-normal-runtime">Preview and normal runtime</h2>
+<p><code>scripts/publish.ps1</code> publishes a Release Desktop and CLI layout, copies Pilot graphics, documentation and licenses, and creates a local archive under <code>artifacts</code>. With its default properties the desktop is a review-only preview. It restores dependencies using a separate <code>.tooling</code> cache and requires the SDK. To inspect its empty preview, run <code>&amp; &quot;./artifacts/partner-review-win-x64/Desktop/Specula.exe&quot; --history-only</code> and close the window when done.</p>
+<pre tabindex="0"><code class="language-powershell">./scripts/publish.ps1
+</code></pre>
+<p>The consent-based pilot runtime requires a separate build with <code>PilotRuntime=true</code>. The two output directories must be siblings. The commands below use the framework-dependent runtime installed with the SDK.</p>
+<pre tabindex="0"><code class="language-powershell">$out = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N'))
+dotnet publish src/Specula.Desktop -c Release -r win-x64 --self-contained false -p:PilotRuntime=true -o &quot;$out/Desktop&quot;
+dotnet publish src/Specula.Cli -c Release -r win-x64 --self-contained false -o &quot;$out/CLI&quot;
+Copy-Item ./assets/Pilot/* &quot;$out/Desktop&quot; -Recurse
+$env:SPECULA_D01_HOME = &quot;$out/State&quot;
+&amp; &quot;$out/Desktop/Specula.exe&quot;
+</code></pre>
+<p>Run this pilot build only in a dedicated environment. On first participation, the application asks for consent and initializes a local profile. It can start a background watcher and attempt to register a Windows logon task on first consent outside an isolated profile. The UI is currently Russian. Keep <code>SPECULA_D01_HOME</code> set and run CLI commands from the same PowerShell session. This selects the disposable profile and disables the Windows logon adapter. Closing the window can leave observation running; use the tray action to stop observation and exit, or use <code>&amp; &quot;$out/CLI/Specula.Cli.exe&quot; runtime exit</code> and wait for confirmation. <code>runtime pause</code>, <code>resume</code>, <code>stop</code>, and <code>status</code> operate on the selected local profile. See <a href="user-guide.html">User guide</a>.</p>
+<p>The separate <a href="quick-start.html">synthetic quick start</a> uses a modified disposable fixture. Never ship that test build as normal software.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

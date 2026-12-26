@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributing · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html" aria-current="page">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Contributing</p>
+<h1 id="contributing-to-specula">Contributing to SPECULA</h1>
+<p>Use a separate branch or a fork and open a pull request against the public repository. Describe the problem, the change, the checks performed and any limitations. Keep changes focused.</p>
+<p>If you lack write access, fork <a href="https://github.com/VanDmitry/Specula-public">Specula-public</a> on GitHub and clone your fork. Otherwise clone the public repository. Start from the current public default branch for a contribution. To reproduce a release result, use the tag from the <a href="quick-start.html">quick start</a> in a separate checkout.</p>
+<ol>
+<li>Read the <a href="developer.html">developer guide</a>, <a href="build.html">build instructions</a> and <a href="status.html">status</a>.</li>
+<li>Run <code>git switch -c feature/short-description</code>.</li>
+<li>Make the change and run focused tests. Use the synthetic stand for runtime work and an isolated environment for local sockets.</li>
+<li>Review <code>git diff</code> and exclude generated outputs, secrets, live profiles, personal data and journals.</li>
+<li>Stage only the intended files. Check <code>git diff --cached --check</code> and <code>git diff --cached</code>, then commit with a short explanation of the change.</li>
+<li>Push your branch to your fork or authorized remote with <code>git push -u origin feature/short-description</code>. On GitHub, choose <code>VanDmitry/Specula-public</code> and <code>main</code> as the base. Explain any unverified behavior and submit the pull request.</li>
+</ol>
+<p>For website work, run <code>./tools/pages/build.ps1</code> from the documentation revision in PowerShell 7.5+. Open <code>artifacts/pages/index.html</code> and follow the four visitor routes. Use a fresh <code>-Destination</code> for another build.</p>
+<p>The project's own code is AGPL-3.0-only. Preserve the <a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">asset and mark terms</a> and <a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/third-party/SOURCES.md">third-party notices</a>. Obtain rights before adding new artwork, fonts or other dependencies.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

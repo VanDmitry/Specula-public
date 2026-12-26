@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator guide · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html" aria-current="page">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Operator guide</p>
+<h1 id="operator-guide-and-data">Operator guide and data</h1>
+<h2 id="operating-boundary">Operating boundary</h2>
+<p>The only receiver listener entry point in this source takes a site configuration and binds a private LAN address. The site validates an allowlist and a certificate fingerprint. The server certificate must be in the current user's certificate store with a private key. Never reuse an operating site's trust material for a lab. The public release does not provide a verified complete independent onboarding and delivery procedure. See <a href="deployment.html">Deployment status</a>.</p>
+<p><code>Specula.Cli runtime status</code> reads local mode, consent, activity and collector checkpoint. <code>runtime contact</code> and <code>runtime queue</code> require a participating node and active consent. Queue status is a local observation, not proof that a receiver accepted a particular archive. Do not publish command output containing identities, addresses or tokens.</p>
+<h2 id="local-records-and-transfer">Local records and transfer</h2>
+<p>The collector writes newline-delimited JSON journal segments. An observation contains schema, observation ID, round ID, timestamp, kind, source, probe version, profile, state and code. Optional fields include duration, metrics, evidence and completion time. UTC timestamps and unique IDs matter when comparing rounds. Checkpoint envelopes include a schema and SHA-256 over their serialized value. A malformed record or missing evidence must remain distinguishable from a healthy result.</p>
+<p>Closed segments can be compressed and staged in an outbox scoped to a node and its consent time. The outbox records hashes and receipt files; verification rejects conflicting content. The receiver keeps per-node compressed parts and separate metadata. The Field archive validator caps an uncompressed part at 4 MiB and accepts a restricted set of metric and evidence fields. Lines are not split across parts.</p>
+<p>The receiver's <code>Program.cs</code> registers heartbeat and archive routes under <code>/v1/{node}/beat</code> and <code>/v1/{node}/archive/{part}</code>, with separate centre routes for viewing, reads and configuration. Authorization, request validation, content hashes and participation gates are part of the implementation. These paths are protocol references for developers, not commands for deploying a public endpoint or proof of successful end-to-end delivery. Inspect <code>Journal.cs</code>, <code>Delivery/Outbox.cs</code>, <code>Delivery/FieldArchive.cs</code>, <code>Delivery/Exchange.cs</code> and <code>receiver/Specula.Receiver/Program.cs</code> for current validation rules.</p>
+<p>See <a href="protocols.html">Data and protocols</a> for field names, routes and the exact receipt check.</p>
+<h2 id="review-a-node">Review a node</h2>
+<ol>
+<li>Confirm which isolated profile you are inspecting before running any CLI command. Use <code>runtime status</code> to distinguish a paused participant from a missing checkpoint.</li>
+<li>On a participating node compare <code>runtime contact</code> with <code>runtime queue</code>. The latter returns exit code 3 when items are held for inspection. Do not remove pending files or invent a receipt to clear the queue.</li>
+<li>At the centre, compare the node identity, last contact and archive inventory under the authorized operator role. The list of contacts alone cannot prove a particular archive arrived. Check the matching receipt. If trust, consent or hashes disagree, stop the test and preserve the isolated evidence for investigation.</li>
+</ol>
+<h2 id="backup-and-recovery">Backup and recovery</h2>
+<p>Monitor disk space on both ends. Journal maintenance verifies gzip data before removing the corresponding plain segment. The age settings do not enforce automatic purging in this version. Include both loose and compressed records when planning storage.</p>
+<p>Treat configuration, node identity, keys and observations as sensitive. Back up only with the participant's authorization and keep copies encrypted and access-controlled. Preserve the association between identity, consent and state; restoring individual files into an active profile can make the record inconsistent. The repository has local checkpoint recovery and queue integrity checks, but no independently validated general disaster-recovery playbook for this release. Test a restore in a disposable environment before relying on it.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

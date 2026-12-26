@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SPECULA is an experimental Windows observatory for investigating network and VPN behaviour over time.">
+    <meta name="color-scheme" content="dark">
+    <title>SPECULA — See the connection in context</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="SPECULA home"><span class="brand-mark" aria-hidden="true"></span>SPECULA</a>
+        <nav aria-label="Main navigation">
+          <a href="#problem">The problem</a>
+          <a href="#approach">The approach</a>
+          <a href="#status">Project status</a>
+          <a href="./guide/index.html">Documentation</a>
+        </nav>
+        <a class="nav-cta" href="./guide/quick-start.html">Get started <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top">
+        <div class="hero-glow" aria-hidden="true">
+        </div>
+        <div class="wrap hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="dot"></span> OPEN SOURCE NETWORK OBSERVATORY <span class="divider" aria-hidden="true">/</span> v0.1.42</p>
+            <h1>See the connection <em>in context.</em></h1>
+            <p class="hero-lead">Your VPN still works, but new connections time out. SPECULA records what each check saw so you can compare the minutes before and after a failure.</p>
+            <div class="actions">
+              <a class="button primary" href="./guide/quick-start.html">Try SPECULA <span aria-hidden="true">↗</span></a>
+              <a class="button secondary" href="#approach">Explore the approach <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="hero-note">Experimental software for Windows 11 · Build from source</p>
+          </div>
+          <div class="hero-instrument">
+            <div class="instrument-head">
+              <span>PRECISION / OBSERVATION</span>
+              <span class="instrument-led">
+              <i></i>
+              SYNTHETIC SAMPLE
+              </span>
+            </div>
+            <div class="screen-frame">
+              <img src="./assets/precision-synthetic.png" alt="SPECULA Precision interface showing a synthetic working-tunnel latency graph and channel states. The application labels are in Russian." width="1680" height="930" fetchpriority="high">
+            </div>
+            <div class="instrument-foot">
+              <span>LOCAL HISTORY VIEW</span>
+              <span>RUSSIAN-LANGUAGE UI · 0.1.42</span>
+            </div>
+          </div>
+        </div>
+        <div class="wrap hero-bottom">
+          <span>INVESTIGATE THE GAP BETWEEN</span>
+          <span>
+          CONNECTED
+          <b>↔</b>
+          REACHABLE
+          </span>
+          <a href="#problem">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+      <section class="section problem" id="problem">
+        <div class="wrap">
+          <div class="section-top">
+            <p class="eyebrow">THE PROBLEM</p>
+            <h2>A green connection<br>is only <em>one signal.</em></h2>
+            <p>An active tunnel tells you something is connected. It does not tell you whether a new request can get through, or what happened before a failure.</p>
+          </div>
+          <div class="scenario-grid">
+            <article class="scenario">
+              <span class="scenario-line cyan"></span>
+              <svg class="trace" viewBox="0 0 300 60" fill="none" stroke-width="2" aria-hidden="true"><path d="M10 15H290 M10 45H122" stroke="#286760"/><path d="M122 45H230" stroke="#98601e" stroke-dasharray="4 5"/><path d="M230 39l12 12m0-12-12 12" stroke="#a14131"/><g fill="#286760"><circle cx="10" cy="15" r="4"/><circle cx="290" cy="15" r="4"/><circle cx="10" cy="45" r="4"/></g></svg>
+              <h3>The tunnel stays up</h3>
+              <p>Your existing session continues, yet a new connection times out.</p>
+            </article>
+            <article class="scenario">
+              <span class="scenario-line violet"></span>
+              <svg class="trace" viewBox="0 0 300 60" fill="none" stroke-width="2" aria-hidden="true"><path d="M8 16h74l12-6 14 12 16-6h168" stroke="#286760"/><path d="M8 44h34l22-8 12 8h52l22-28 16 28h36m28 0h62" stroke="#744a8d"/><circle cx="216" cy="44" r="5" stroke="#744a8d"/></svg>
+              <h3>Two paths disagree</h3>
+              <p>The same service responds over one path while requests on another path stall.</p>
+            </article>
+            <article class="scenario">
+              <span class="scenario-line amber"></span>
+              <svg class="trace" viewBox="0 0 300 60" fill="none" stroke-width="2" aria-hidden="true"><path d="M8 37h45l17-17 20 17h45l16-9 13 9h52l13-27 21 27h42" stroke="#809690" stroke-dasharray="3 5"/><path d="M70 5v50m159-50v50" stroke="#91531d"/><g fill="#91531d"><circle cx="70" cy="20" r="5"/><circle cx="229" cy="10" r="5"/></g></svg>
+              <h3>The evidence disappears</h3>
+              <p>Manual checks capture a moment. The surrounding sequence can be harder to reconstruct.</p>
+            </article>
+          </div>
+          <div class="section-end">
+            SPECULA records observations to make those moments easier to compare.
+            <a href="./guide/index.html">Understand the project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="section approach" id="approach">
+        <div class="wrap">
+          <div class="split-heading">
+            <div>
+              <p class="eyebrow">THE APPROACH</p>
+              <h2>Observe. Keep context.<br><em>Ask better questions.</em></h2>
+            </div>
+            <p>Did the Windows interface change before the timeout? Did the working path still respond? Compare checks from the same interval and see which questions the data leaves open.</p>
+          </div>
+          <div class="process" role="group" aria-label="Observation workflow">
+            <article>
+              <span class="process-icon" aria-hidden="true">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
+              </span>
+              <h3>Observe</h3>
+              <p>Collect local Windows interface observations and, when explicitly configured, selected network measurements.</p>
+            </article>
+            <div class="connector" aria-hidden="true">
+            </div>
+            <article>
+              <span class="process-icon" aria-hidden="true">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 3h16v18H4z M8 8h8M8 12h8M8 16h5"/></svg>
+              </span>
+              <h3>Keep a record</h3>
+              <p>Store timestamped observations in a local journal for later review.</p>
+            </article>
+            <div class="connector" aria-hidden="true">
+            </div>
+            <article>
+              <span class="process-icon" aria-hidden="true">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 3v18h18M7 16l5-6 4 3 6-8"/></svg>
+              </span>
+              <h3>Compare over time</h3>
+              <p>Inspect channel states, timing and history together in the Precision interface.</p>
+            </article>
+          </div>
+          <a class="text-link" href="./guide/measurements.html">Explore the measurement reference <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="section interface" id="interface">
+        <div class="wrap">
+          <div class="split-heading">
+            <div>
+              <p class="eyebrow">THE INTERFACE</p>
+              <h2>Built to keep<br><em>the evidence visible.</em></h2>
+            </div>
+            <p>Precision places channel indicators, a time series and observation history on one instrument panel. Select a timestamp to inspect earlier samples. Open either image for a full-size view.</p>
+          </div>
+          <figure class="showcase">
+            <div class="showcase-bar">
+              <span>PRECISION INTERFACE</span>
+              <span>
+              <i class="tiny-dot"></i>
+              SYNTHETIC DATA
+              </span>
+            </div>
+            <a class="zoom" href="./assets/precision-synthetic.png"><img src="./assets/precision-synthetic.png" alt="SPECULA Precision interface with a synthetic latency series, channel indicators and a gauge. The application interface is in Russian." width="1680" height="930" loading="lazy"></a>
+            <figcaption>SPECULA 0.1.42 · Russian application interface. The green trace shows three synthetic working-path samples. The quick start uses a separate Windows-only fixture.</figcaption>
+          </figure>
+          <div class="interface-notes">
+            <p><strong>Channels</strong><br>Availability and state are shown for each observation slot.</p>
+            <p><strong>History</strong><br>The graph places results in time so changes can be examined together.</p>
+            <p><strong>Interpretation</strong><br>A gap means a value is missing. A failed check alone cannot explain the cause.</p>
+          </div>
+          <figure class="history-figure">
+            <a class="zoom" href="./assets/history-synthetic.png"><img src="./assets/history-synthetic.png" alt="Precision history view with a selected synthetic working-tunnel sample of 12 milliseconds. Other channel rows have no results." width="1680" height="930" loading="lazy"></a>
+            <figcaption><strong>A closer look at history.</strong> One selected working-tunnel sample reads 12 ms. Five other channel rows have no results. The lower gauge shows the same duration. Synthetic data, Russian-language interface.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section architecture" id="architecture">
+        <div class="wrap">
+          <div class="split-heading">
+            <div>
+              <p class="eyebrow">HOW IT FITS TOGETHER</p>
+              <h2>Start locally.<br><em>Explore further.</em></h2>
+            </div>
+            <p>One observer can collect and display a local history. Receiver and delivery components have been exercised under constrained conditions; public end-to-end deployment remains unverified.</p>
+          </div>
+          <div class="arch-grid">
+            <article class="arch-card">
+              <div class="arch-head">
+                <span>LOCAL OBSERVER</span>
+                <span class="status-pill available">AVAILABLE</span>
+              </div>
+              <div class="arch-flow">
+                <span>Windows observations</span>
+                <b aria-hidden="true">→</b>
+                <span>Local journal</span>
+                <b aria-hidden="true">→</b>
+                <span>Precision</span>
+              </div>
+              <p>A local profile and explicit participation support collection. A review-only build can open an existing journal without starting collection.</p>
+            </article>
+            <article class="arch-card">
+              <div class="arch-head">
+                <span>OBSERVER + RECEIVER</span>
+                <span class="status-pill partial">PARTIALLY VERIFIED</span>
+              </div>
+              <div class="arch-flow">
+                <span>Observer</span>
+                <b aria-hidden="true">⇢</b>
+                <span>HTTPS receiver</span>
+                <b aria-hidden="true">⇢</b>
+                <span>Stored records</span>
+              </div>
+              <p>Local tests cover archive transfer and receipts. A complete two-computer setup remains unverified for the public release.</p>
+            </article>
+          </div>
+          <div class="future-line">
+            <span class="future-label">DIRECTION</span>
+            <div class="future-body">
+              <div class="future-flow" role="group" aria-label="Conceptual future architecture with two observers sending to a centre">
+                <span>Observer A</span>
+                <span>Observer B</span>
+                <b aria-hidden="true">⇢</b>
+                <span>Centre</span>
+              </div>
+              <p>The long-term goal is to compare observations from several networks. Public relay addresses are placeholders, and automatic enrollment is not available.</p>
+            </div>
+            <a href="./guide/architecture.html">See architecture <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="section status" id="status">
+        <div class="wrap">
+          <div class="split-heading">
+            <div>
+              <p class="eyebrow">PROJECT STATUS</p>
+              <h2>Clear about what<br><em>works today.</em></h2>
+            </div>
+            <p>Version 0.1.42 is an engineering source release. It is intended for exploration, testing and further development.</p>
+          </div>
+          <div class="status-list">
+            <article>
+              <span class="status-pill available">AVAILABLE</span>
+              <div>
+                <h3>Local observation &amp; history</h3>
+                <p>Build the Windows application, inspect a synthetic journal and explore local collection with explicit participation.</p>
+              </div>
+            </article>
+            <article>
+              <span class="status-pill partial">PARTIALLY VERIFIED</span>
+              <div>
+                <h3>Receiver &amp; delivery</h3>
+                <p>A heartbeat can show that a node was in contact. Confirm delivery separately with the receipt for each archive part.</p>
+              </div>
+            </article>
+            <article>
+              <span class="status-pill development">IN DEVELOPMENT</span>
+              <div>
+                <h3>Signed updates</h3>
+                <p>The code can check signed packages. The full path from a published update to installation and recovery is still experimental.</p>
+              </div>
+            </article>
+            <article>
+              <span class="status-pill future">DIRECTION</span>
+              <div>
+                <h3>Distributed participation</h3>
+                <p>Internet relays and automatic external enrollment remain future work.</p>
+              </div>
+            </article>
+          </div>
+          <a class="text-link" href="./guide/status.html">Read status and limitations <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="section routes" id="start">
+        <div class="wrap">
+          <div class="section-top">
+            <p class="eyebrow">FIND YOUR WAY</p>
+            <h2>Where would you<br><em>like to begin?</em></h2>
+            <p>Choose a path through the project, from a first look at synthetic observations to the source behind them.</p>
+          </div>
+          <div class="route-grid">
+            <a href="./guide/quick-start.html"><span class="route-arrow" aria-hidden="true">↗</span><h3>Try SPECULA</h3>
+            <p>Build a review-only interface and open a synthetic journal.</p>
+            <span>QUICK START</span>
+            </a>
+            <a href="./guide/index.html"><span class="route-arrow" aria-hidden="true">↗</span><h3>Understand the project</h3>
+            <p>Explore the problem, concepts and measurement model.</p>
+            <span>PROJECT OVERVIEW</span>
+            </a>
+            <a href="./guide/deployment.html"><span class="route-arrow" aria-hidden="true">↗</span><h3>Deploy a supported configuration</h3>
+            <p>See the supported local path and the limits of receiver setup.</p>
+            <span>DEPLOYMENT GUIDE</span>
+            </a>
+            <a href="./guide/contributing.html"><span class="route-arrow" aria-hidden="true">↗</span><h3>Contribute</h3>
+            <p>Find the components, tests and a path to your first change.</p>
+            <span>CONTRIBUTING</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>SPECULA</a>
+          <p>An experimental observatory for understanding<br>network behaviour over time.</p>
+          <p class="footer-credit">© 2026 Dmitry Vaneev</p>
+        </div>
+        <div>
+          <h2>EXPLORE</h2>
+          <a href="./guide/index.html">Documentation</a>
+          <a href="./guide/architecture.html">Architecture</a>
+          <a href="./guide/build.html">Build and run</a>
+          <a href="./guide/status.html">Limitations</a>
+        </div>
+        <div>
+          <h2>PROJECT</h2>
+          <a href="https://github.com/VanDmitry/Specula-public">GitHub repository ↗</a>
+          <a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">Release v0.1.42 ↗</a>
+          <a href="https://github.com/VanDmitry/Specula-public/issues">Issues &amp; feedback ↗</a>
+          <a href="./guide/developer.html">Developer guide</a>
+          <a href="./guide/contributing.html">Contributing</a>
+        </div>
+        <div>
+          <h2>LICENSES</h2>
+          <a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only ↗</a>
+          <a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets &amp; marks ↗</a>
+          <a href="./guide/dependencies.html">Dependencies</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>SPECULA / OPEN SOURCE</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measurements · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html" aria-current="page">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Measurements</p>
+<h1 id="measurement-reference">Measurement reference</h1>
+<p>The local runtime reserves six channel IDs. Availability depends on configuration, consent, bindings and the build. <code>RuntimePaths.CreateProbes</code> always reserves their positions and represents missing configuration as unavailable.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Meaning</th>
+<th>Availability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>windows</code></td>
+<td>Local Windows network evidence</td>
+<td>Available in the local runtime.</td>
+</tr>
+<tr>
+<td><code>direct</code></td>
+<td>HTTPS observation tied to a physical route</td>
+<td>Requires a validated HTTPS target, address, interface and source address.</td>
+</tr>
+<tr>
+<td><code>working</code></td>
+<td>HTTPS observation through the working path</td>
+<td>Requires an independently configured target.</td>
+</tr>
+<tr>
+<td><code>server</code></td>
+<td>SSH or restricted server observation</td>
+<td>Requires a configured and trusted endpoint and applicable permissions.</td>
+</tr>
+<tr>
+<td><code>awg-new</code></td>
+<td>Fresh AWG attempt</td>
+<td>Unconfigured in the default Core probe list. The CLI can supply an AWG session with a valid local binding and restricted SSH metrics.</td>
+</tr>
+<tr>
+<td><code>xray-new</code></td>
+<td>Fresh Xray attempt</td>
+<td>Requires a valid local binding and supported session path.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Windows records interface counts, types, available IP information, traffic counters and errors. Optional DNS observation can record returned addresses. Keep these records private. Compare byte counters only for the same interface over a known interval.</p>
+<p>A default settings object configures only the local Windows probe. Legacy <code>amneziaWg</code> and <code>xray</code> configuration objects are rejected by the current local validation path. Presence of a session implementation does not prove an external VPN is configured.</p>
+<p>The stored probe states are <code>healthy</code>, <code>failed</code>, <code>unavailable</code> and <code>skipped</code>. The presentation can also show no data, stale data and anomalies. Read timestamps, configuration, completion time and evidence together. A skipped or unavailable test is not a failure. A successful old result does not prove current connectivity. Timeouts, local policy denials and remote failures are different kinds of evidence and do not by themselves establish root cause.</p>
+<p>See <code>src/Specula.Core/Observation.cs</code>, <code>Runtime/RuntimePaths.cs</code>, <code>src/Specula.Cli/RestrictedMetrics.cs</code>, <code>HttpsProbe.cs</code>, <code>NetworkProbes.cs</code> and <code>src/Specula.Pilot/Telemetry.cs</code>.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

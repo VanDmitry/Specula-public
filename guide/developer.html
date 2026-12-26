@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer guide · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html" aria-current="page">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Developer guide</p>
+<h1 id="developer-guide">Developer guide</h1>
+<p>Start from <a href="build.html">Build and test</a>. Clone the public repository, create a branch, and make changes against the published source. The build pins the SDK in <code>global.json</code>. Lock files and Go checksums pin dependency versions.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Entry points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local collection and persistence</td>
+<td><code>src/Specula.Core/Collector.cs</code>, <code>Journal.cs</code>, <code>Runtime</code></td>
+</tr>
+<tr>
+<td>Consent and local control</td>
+<td><code>src/Specula.Core/Runtime</code>, <code>src/Specula.Cli/RuntimeCommands.cs</code></td>
+</tr>
+<tr>
+<td>Desktop and visualization</td>
+<td><code>src/Specula.Desktop/App.xaml.cs</code>, <code>MainWindow.xaml.cs</code>, <code>src/Specula.Pilot</code></td>
+</tr>
+<tr>
+<td>Receiver</td>
+<td><code>receiver/Specula.Receiver/Program.cs</code>, including its <code>Endpoint</code> class</td>
+</tr>
+<tr>
+<td>Transport and queues</td>
+<td><code>src/Specula.Core/Delivery</code></td>
+</tr>
+<tr>
+<td>Synthetic stand</td>
+<td><code>tests/Headless/RuntimePaths.fixture</code>, <code>Test-Headless.ps1</code></td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><code>tests/Specula.Tests</code>, <code>tests/Specula.Receiver.Tests</code>, <code>tests/Iris.Tests</code>, <code>tests/Specula.Pilot.Tests</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="make-a-small-test-change">Make a small test change</h2>
+<p>Use a fresh clone and create a branch using the <a href="contributing.html">contribution guide</a>. After restoring the solution, open <code>tests/Specula.Tests/C1RuntimeTests.cs</code>. In <code>HangRequiresConfirmationAndResumeRestartsGrace</code>, immediately after the assertion for <code>Health.Current</code> at <code>now</code>, add this check for one second later.</p>
+<pre tabindex="0"><code class="language-csharp">Assert.Equal(Health.Current, health.Evaluate(now.AddSeconds(1)));
+</code></pre>
+<pre tabindex="0"><code class="language-powershell">dotnet test tests/Specula.Tests -c Debug --no-restore --filter FullyQualifiedName~C1RuntimeTests
+git diff -- tests/Specula.Tests/C1RuntimeTests.cs
+</code></pre>
+<p>Expect eight tests to pass on 0.1.42. Remove the trial line before preparing a real change. Run the full affected suites and summarize the results in your pull request.</p>
+<h2 id="trace-the-preview">Trace the preview</h2>
+<p>Open <code>Specula.slnx</code> in a .NET 10 capable debugger. Build the default Debug configuration. After the <a href="quick-start.html">synthetic walkthrough</a>, use the same Desktop output folder with the copied art. Set the launch arguments to <code>--history-only --data &quot;&lt;absolute path to the synthetic journal&gt;&quot;</code>. Break in <code>App.OnStartup</code> in <code>src/Specula.Desktop/App.xaml.cs</code>, verify <code>ReviewOnly</code>, then follow <code>OpenReview</code> into <code>MainWindow</code>. The preview should construct the Precision panel without starting a watcher.</p>
+<p>For a collector change, follow <code>src/Specula.Cli/Program.cs</code> to <code>RuntimeCommands.RunAsync</code> and <code>Collector.cs</code>. Test it using the disposable stand, keeping live targets out of the profile.</p>
+<h2 id="artwork-and-tests">Artwork and tests</h2>
+<p>The 189 Pilot and Iris resources are included. <code>setup/Import-Resources.ps1 -DesktopOnly</code> verifies their pinned hashes. Changes to graphics may require corresponding updates to inventories, source pins and visual tests. Follow <a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">asset and mark terms</a>, preserve third-party notices and do not commit generated outputs, live profiles or personal observations.</p>
+<p>The test fixture changes the probe implementation in a disposable copy. It is for isolation and must not be merged into or shipped as the normal runtime.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

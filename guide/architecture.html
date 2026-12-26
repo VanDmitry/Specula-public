@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html" aria-current="page">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Architecture</p>
+<h1 id="architecture">Architecture</h1>
+<p>In a participating build, Desktop is the Windows Presentation Foundation (WPF) interface. Another Desktop process runs with <code>--watch</code> and supervises the command-line (CLI) collector. The collector uses the Core library. Desktop renders state and history. Core validates settings, runs configured probes, writes local observations and manages durable state. The optional Physical helper and AWG helper serve narrower measurement paths. The receiver is a separate ASP.NET Core process.</p>
+<pre tabindex="0"><code class="language-text">Desktop and tray  →  Watcher   →  CLI collector  →  Core probes
+       ↑                                                ↓
+       └──────────────── Local journal ←────────────────┘
+
+Closed segments ···→ Local outbox ···→ Separate receiver
+</code></pre>
+<p>Arrows describe the local runtime and local data. Dots represent the conditional delivery path, subject to participation and configuration. This path does not establish a turnkey public network deployment.</p>
+<p>A node has an identity, consent decision and runtime state. A measurement round creates observations with time, source, state and evidence. The collector writes newline-delimited JSON and checkpoints. Desktop reads local state rather than treating a UI action as proof that a probe succeeded. Closed journal segments can be staged in a consent-scoped outbox; hashes and receipts support integrity checks. Receiver storage and status handling are separate from the desktop.</p>
+<h2 id="trust-boundaries">Trust boundaries</h2>
+<p>A local participant grants collection and participation separately. Network targets require configuration and validation. The LAN receiver validates private addresses and client allowlists and loads a certificate with a private key from the current user's certificate store. LAN clients use certificate validation with support for a local pin. Credentials and private keys belong in a protected environment, never examples or source control. Internet relay origins in the public source use reserved invalid domains.</p>
+<p>LAN delivery, signed updates and relay code have laboratory coverage. They are not evidence of an independently reproducible end-to-end public service. See <a href="deployment.html">Deployment status</a> and <a href="operations.html">Data and operations</a>.</p>
+<p>Key implementation references are <code>src/Specula.Core/Runtime</code>, <code>src/Specula.Core/Delivery</code>, <code>src/Specula.Desktop</code>, <code>src/Specula.Cli</code>, <code>src/Specula.Pilot</code> and <code>receiver/Specula.Receiver</code>.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

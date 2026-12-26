@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project overview · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html" aria-current="page">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Project overview</p>
+<h1 id="specula-documentation">SPECULA documentation</h1>
+<p>SPECULA is a Windows network-observation research project. It records timed measurements and presents history so that an operator can compare evidence when an existing connection works while new connections behave differently. A recorded failure is an observation, not an automatic diagnosis.</p>
+<h2 id="a-question-to-investigate">A question to investigate</h2>
+<p>Suppose a call over an existing tunnel keeps going while a second connection stalls. A support engineer wants to know whether the Windows interface also changed. A developer wants to see whether two different checks actually completed in the same interval. Both can begin with a timeline.</p>
+<p>An <strong>observer</strong> is one computer recording measurements. A <strong>channel</strong> names the check. A <strong>round</strong> groups observations, and a <strong>journal</strong> preserves them. Compare the last complete round before the symptom with the next one. If Windows stayed up and the working path responded, look for a separate fresh-connection result. An empty slot leaves that question open. The default configuration records Windows evidence only.</p>
+<h2 id="choose-a-guide">Choose a guide</h2>
+<p>Start with <a href="quick-start.html">Quick start</a>, explore the <a href="architecture.html">architecture</a>, then read <a href="measurements.html">measurements</a>, <a href="configuration.html">configuration</a>, and <a href="status.html">limitations</a>.</p>
+<ul>
+<li><a href="deployment.html">Use cases and deployment</a></li>
+<li><a href="build.html">Build and test</a></li>
+<li><a href="user-guide.html">User guide</a></li>
+<li><a href="operations.html">Operator guide</a></li>
+<li><a href="protocols.html">Data and protocols</a></li>
+<li><a href="dependencies.html">Dependencies and notices</a></li>
+<li><a href="developer.html">Developer guide</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="contributing.html">Contributing</a></li>
+</ul>
+<p>Version 0.1.42 is an engineering source release. The application UI itself currently contains Russian text. A ready-made installer is not included.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

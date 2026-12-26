@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Precision · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html" aria-current="page">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Using Precision</p>
+<h1 id="user-guide">User guide</h1>
+<h2 id="read-a-round">Read a round</h2>
+<ol>
+<li>Start with the left column. From top to bottom the six slots are Windows, direct HTTPS, SSH, the working path, fresh AWG and fresh Xray. See the <a href="measurements.html">channel reference</a>.</li>
+<li>Compare the selected time with the latest completed round. The central chart plots timing by channel. The rows below it indicate which checks returned results at that time.</li>
+<li>Read the details on the right before interpreting the needle. For example, a 12 ms working-path sample and five empty slots tell you about exactly one check. They say nothing about whether a fresh tunnel would work.</li>
+<li>Use the journal selector to review earlier records. Check the time and profile before comparing a historical result with a current one.</li>
+</ol>
+<h2 id="controls-and-settings">Controls and settings</h2>
+<p>The main instrument presents channels, recent evidence and a history view. Its indicators reflect recorded states and freshness. A gauge can show a measured duration when sufficient evidence exists; a blank or unavailable value means the evidence is absent or not suitable for that display. The history and graph views let you compare recorded events over time. Do not infer a cause solely from a color or a missing value.</p>
+<p>The current application UI uses Russian labels. F2 opens the journal picker in review mode and management controls in the pilot runtime. F3 opens observation parameters. In a read-only window, use these controls to inspect the profile. Changes to live channels require a participating runtime. Pause and wait for collection to finish before changing DNS permission. The tray icon summarizes runtime state. A consent dialog appears before local participation. Enabling a probe or a DNS decision is separate from merely viewing history.</p>
+<h2 id="pause-or-stop">Pause or stop</h2>
+<p>Pause sets the requested mode immediately. Wait for the collector to release its lock before resuming. Closing the main window can leave the collector running under the watcher. To end collection, use the tray's stop-observation-and-exit action and wait for confirmation. In an isolated package, <code>CLI/Specula.Cli.exe runtime exit</code> requests a controlled stop and exit; it reports whether completion was confirmed. <code>runtime status</code> reports local mode, consent and checkpoint state. Set <code>SPECULA_D01_HOME</code> consistently for commands intended for an isolated profile.</p>
+<p>A read-only Debug preview can open a synthetic journal with <code>--history-only --data</code> without creating a tray icon as shown in <a href="quick-start.html">Quick start</a>. That preview is distinct from the consent-based runtime.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

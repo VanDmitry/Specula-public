@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependencies · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html" aria-current="page">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Dependencies</p>
+<h1 id="dependencies-and-notices">Dependencies and notices</h1>
+<p>The exact dependency versions are recorded in the project lock files, <code>tools/awg-control/go.mod</code>, go.sum and <code>tools/c6/u07/requirements.txt</code>. Third-party license texts and notices are in <a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/third-party/SOURCES.md">third-party</a>. Preserve the applicable notices when distributing binaries. Notices do not by themselves grant rights to distribute other materials.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.NET 10.0.15, Windows Desktop, Microsoft.Extensions, ProtectedData, ILLink and Test SDK</td>
+<td>MIT and accompanying notices</td>
+</tr>
+<tr>
+<td>SSH.NET 2026.0.1, BouncyCastle.Cryptography 2.7.0, Newtonsoft.Json 13.0.3</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>SkiaSharp 3.119.0 and Win32 native assets</td>
+<td>MIT, including third-party notices</td>
+</tr>
+<tr>
+<td>Microsoft.Windows.SDK.NET.Ref 10.0.19041.57</td>
+<td><a href="https://aka.ms/WinSDKLicenseURL">Windows SDK terms</a></td>
+</tr>
+<tr>
+<td>WiX 4.0.6</td>
+<td>MS-RL, external build tool</td>
+</tr>
+<tr>
+<td>xUnit 2.9.3, analyzers and runner</td>
+<td>Apache-2.0. xunit.abstractions 2.0.3 also uses Apache-2.0. <a href="https://www.nuget.org/packages/xunit.abstractions/2.0.3">Package information</a></td>
+</tr>
+<tr>
+<td>Go and golang.org/x</td>
+<td>BSD-3-Clause, with the Go patent terms in go-PATENTS</td>
+</tr>
+<tr>
+<td>amneziawg-go v3.1.20261116</td>
+<td>MIT, including the WireGuard LLC notice. Trace-Awg.ps1 modifies a local copy during the build. Preserve the notice and description of modifications.</td>
+</tr>
+<tr>
+<td>google/btree and gVisor</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td>Wintun</td>
+<td>MIT for the Go source module. Rights for separately distributed drivers require separate review.</td>
+</tr>
+<tr>
+<td>Python laboratory packages</td>
+<td>AsyncSSH EPL-2.0 or GPL-2.0-or-later, cryptography Apache-2.0 or BSD-3-Clause, cffi MIT-0, pycparser BSD-3-Clause, typing-extensions PSF-2.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>External programs, including Xray, AWG and VPN clients, have their own terms. Their distributions and profiles are not included in the source package.</p>
+<h2 id="distribution-conditions">Distribution conditions</h2>
+<p>MIT and BSD components can be used alongside AGPL-3.0-only code when their required notices, conditions and warranty disclaimers are preserved. BSD also restricts endorsement using contributors' names without permission. For Apache-2.0 components, retain the license, applicable NOTICE information, attribution and notices of changes.</p>
+<p>Third-party Go modules, libraries, build tools, drivers and Python packages are not bundled as source code in the archive. The AWG helper is built separately from source and dependencies pinned by go.sum. A binary distribution must make the corresponding source, modification script, versions and notices available as required. WiX is an external tool. The AsyncSSH helper runs as a separate process for laboratory tests. If incorporating it into a distributed product, review the selected EPL-2.0 or available secondary GPL terms and the integration.</p>
+<h3 id="windows-sdk">Windows SDK</h3>
+<p>The <a href="https://learn.microsoft.com/en-us/legal/windows-sdk/redist#microsoftwindowssdknetref">Microsoft redistribution list</a> permits the listed Microsoft.Windows.SDK.NET.Ref files to be distributed unmodified with a program under the <a href="https://aka.ms/WinSDKLicenseURL">SDK terms</a>. In the engineering build, Microsoft.Windows.SDK.NET.dll and WinRT.Runtime.dll matched the lib/net8.0 files from package 10.0.19041.57. The Microsoft terms apply separately to those components.</p>
+<p>Including them in an installer requires a valid license, applicable notices, protection of Microsoft's rights in recipient terms and compliance with other restrictions. Do not subject Microsoft source code to a source-disclosure or relicensing obligation. Before distributing an installer, assess those terms against the recipient's AGPL rights. The source release instead provides instructions for obtaining the SDK and packages independently.</p>
+<h3 id="graphics-and-fonts">Graphics and fonts</h3>
+<p>The program uses fonts installed in Windows. Font files are not included in the source archive. <a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Separate terms</a> cover the SPECULA name, logo, Pilot artwork and Iris icons. <code>setup/Resources.sha256</code> lists the 189 interface files and 40 Initium items used for a separate installer build. Only the interface resources are included in this source release.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>

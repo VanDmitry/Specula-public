@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data and protocols · SPECULA 0.1.42</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="../index.html">SPECULA</a><a href="index.html">Docs</a><a href="https://github.com/VanDmitry/Specula-public/releases/tag/v0.1.42">v0.1.42 ↗</a></header>
+<div class="layout">
+<aside><nav aria-label="All guides"><a href="index.html">Project overview</a>
+<a href="quick-start.html">Quick start</a>
+<a href="user-guide.html">Using Precision</a>
+<a href="measurements.html">Measurements</a>
+<a href="architecture.html">Architecture</a>
+<a href="deployment.html">Deployment</a>
+<a href="configuration.html">Configuration</a>
+<a href="operations.html">Operator guide</a>
+<a href="protocols.html" aria-current="page">Data and protocols</a>
+<a href="build.html">Build and run</a>
+<a href="developer.html">Developer guide</a>
+<a href="contributing.html">Contributing</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="status.html">Status and limitations</a>
+<a href="dependencies.html">Dependencies</a></nav></aside>
+<main id="content">
+<p class="kicker">SPECULA &nbsp; / &nbsp; Data and protocols</p>
+<h1 id="data-and-protocols">Data and protocols</h1>
+<p>Use this reference to follow one synthetic observation through the code. Live journals can identify participants and reveal network details. Do not attach them to a public issue.</p>
+<h2 id="from-a-round-to-a-file">From a round to a file</h2>
+<p>A round groups related observations by <code>round</code>. Each row has its own <code>id</code>. The collector writes one JSON object per line. <code>Journal.cs</code> recognizes <code>specula-YYYY-MM-DD.jsonl</code>, an optional six-digit segment suffix before the extension and the compressed <code>.jsonl.gz</code> form.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema</code>, <code>id</code>, <code>round</code></td>
+<td>Format version, record identity and round identity</td>
+</tr>
+<tr>
+<td><code>at</code>, <code>completedAt</code></td>
+<td>Observation time and optional completion time. The model uses completion time when available to decide when the result was known.</td>
+</tr>
+<tr>
+<td><code>kind</code>, <code>source</code>, <code>version</code>, <code>appVersion</code></td>
+<td>Record type, channel, probe version and application version</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td>Network and server labels plus a fingerprint of the measurement configuration</td>
+</tr>
+<tr>
+<td><code>state</code>, <code>code</code></td>
+<td>Result category and more specific reason</td>
+</tr>
+<tr>
+<td><code>durationMs</code>, <code>metrics</code>, <code>evidence</code></td>
+<td>Optional timing, numeric values and contextual strings. Missing values carry no numeric meaning.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fixture supplies <code>synthetic_sample</code> for <code>windows</code>. Its process identifier helps the test detect a restart. It has no measured network latency. A local checkpoint tracks collector progress separately from the sample history. A checkpoint cannot establish remote delivery.</p>
+<h2 id="what-the-optional-outbox-acknowledges">What the optional outbox acknowledges</h2>
+<pre tabindex="0"><code class="language-text">closed local archive
+    | validate rows and consent window
+    v
+compressed part + SHA-256  ... HTTPS ...&gt;  receiver storage
+    |                                      |
+    +&lt;... receipt for node, part, digest ..+
+    |
+persist .ack and remove redundant outbox .gz
+</code></pre>
+<p>This is a conditional protocol path. The local demo never sends an archive.</p>
+<ol>
+<li><code>Delivery/Outbox.cs</code> groups work by node and enrollment time. Staging excludes records before consent, checks each line and splits only between records. A bad segment can block its own transfer.</li>
+<li><code>FieldArchive.cs</code> limits a part to 4 MiB uncompressed and 4 MiB plus 65,536 bytes on the wire. The digest covers compressed bytes. A <code>.sha256</code> file seals the part. A <code>.staged</code> marker records the source fingerprint.</li>
+<li>Before deleting the redundant pending copy, the sender checks the local bytes and matches the receipt's node, part identifier and SHA-256. It saves the receipt as <code>.ack</code>. Acknowledgment leaves the original journal archive in place. The maintenance routine compresses eligible segments but does not enforce age-based deletion in this release.</li>
+</ol>
+<h2 id="receiver-surfaces">Receiver surfaces</h2>
+<p>These are route patterns from <code>receiver/Specula.Receiver/Program.cs</code>. They are for code review and isolated tests. No public service or credentials are provided.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method and route</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /v1/{node}/beat</code></td>
+<td>Exchange node status and control information</td>
+</tr>
+<tr>
+<td><code>PUT /v1/{node}/archive/{part}</code></td>
+<td>Submit a compressed part for validation and storage</td>
+</tr>
+<tr>
+<td><code>GET /v1/centre</code> and <code>GET /v1/centre/policy-faults</code></td>
+<td>Inspect centre state or policy problems</td>
+</tr>
+<tr>
+<td><code>POST /v1/centre/{node}/read</code></td>
+<td>Record a read operation or request an archive</td>
+</tr>
+<tr>
+<td><code>PUT /v1/centre/{node}/config</code></td>
+<td>Submit a node configuration change</td>
+</tr>
+<tr>
+<td><code>GET /v1/centre/{node}/archives</code> and <code>GET /v1/centre/{node}/archives/{part}</code></td>
+<td>List stored parts or read a particular part</td>
+</tr>
+</tbody>
+</table></div>
+<p>Node routes use GUIDs. The LAN listener checks client addresses and uses HTTPS. Endpoint authorization is separate from network access. The store separates <code>Data/Observations</code> from <code>Data/Metadata</code>. For diagnostic boundaries, read the <a href="operations.html">operator guide</a> and <a href="deployment.html">LAN prerequisites</a>.</p>
+
+<footer><a href="../index.html">SPECULA home</a><a href="https://github.com/VanDmitry/Specula-public/issues">Issues</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/LICENSE">AGPL-3.0-only</a><a href="https://github.com/VanDmitry/Specula-public/blob/v0.1.42/ASSETS-LICENSE.md">Assets and marks</a></footer>
+</main>
+</div>
+</body></html>
