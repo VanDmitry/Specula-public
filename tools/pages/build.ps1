@@ -36,7 +36,7 @@ foreach ($key in $pages.Keys) {
 }
 [void][IO.Directory]::CreateDirectory("$out/guide")
 [void][IO.Directory]::CreateDirectory("$out/assets")
-foreach ($asset in 'index.html','style.css','assets/precision-synthetic.png','assets/history-synthetic.png') {
+foreach ($asset in 'index.html','style.css','assets/precision-screen.png','assets/history-screen.png') {
     Copy-Item -LiteralPath "$root/site/$asset" -Destination "$out/$asset"
 }
 Copy-Item -LiteralPath "$PSScriptRoot/guide.css" -Destination "$out/guide"

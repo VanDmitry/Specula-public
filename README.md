@@ -6,9 +6,9 @@ A VPN session can keep working while new connections time out. SPECULA records w
 
 [Try the synthetic demo](docs/en/quick-start.md) · [Browse the guides](docs/en/index.md) · [Inspect the architecture](docs/en/architecture.md) · [Contribute](CONTRIBUTING.md)
 
-![Precision showing a synthetic working-path series in the Russian-language Windows interface](site/assets/precision-synthetic.png)
+![Precision showing network channel measurements in the Russian-language Windows interface](site/assets/precision-screen.png)
 
-*Public 0.1.42 interface with generated observations. The quick start uses a smaller Windows-only fixture.*
+*SPECULA 0.1.42 interface with the node identifier removed.*
 
 ## Get the source
 

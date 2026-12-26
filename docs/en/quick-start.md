@@ -62,7 +62,7 @@ $env:SPECULA_D01_HOME = "$work/preview"
 & "$desktop/Specula.exe" --history-only --data "$stand/State/journal"
 ```
 
-Look for the Russian-language Precision window with synthetic Windows observations. The five other channels have no configured probes. The working-path chart on the project page uses a different, richer test fixture. No network conclusion can be drawn from either display.
+Look for the Russian-language Precision window with synthetic Windows observations. The five other channels have no configured probes. No network conclusion can be drawn from the test fixture.
 
 ## 5. Finish
 

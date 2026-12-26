@@ -10,7 +10,7 @@ Open `artifacts/preview/Specula-public/index.html` in a browser. Keep the whole 
 
 ## What gets shipped
 
-- `site/index.html`, `site/style.css` and two public 0.1.42 WPF captures. The Precision and history images are the unchanged `fixture-only` and `fixture-history` outputs from `tests/Specula.Pilot.Tests/ReviewTest.cs`. They show synthetic samples. No production journal or profile is needed to view them.
+- `site/index.html`, `site/style.css` and two owner-provided 0.1.42 interface captures. The node identifier has been removed from both images.
 - Original inline SVG illustrations, CSS textures and system fonts. No external fonts, analytics, scripts or forms. The small diagrams illustrate scenarios rather than measured data.
 - Fifteen HTML guides generated from [English sources](../../docs/en/index.md), [Contributing](../../CONTRIBUTING.md) and [Dependencies](../../docs/DEPENDENCIES.md). When adding a guide, update the page map and check both Markdown and rendered links.
 - The [code license](../../LICENSE), original [artwork and mark terms](../../ASSETS-LICENSE.md), their referenced inventory and an empty `.nojekyll`. Keep the original legal text with the artwork.
