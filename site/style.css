@@ -264,3 +264,5 @@ h1 em { display: inline-block; white-space: nowrap }
 .instrument-head,.instrument-foot { letter-spacing: 0 }
 .future-flow { gap: 4px; grid-template-columns: max-content 22px max-content }
 }
+
+#source-release .arch-grid + p { max-width: 860px; margin: 32px 0 20px; color: #b7c8c3 }
